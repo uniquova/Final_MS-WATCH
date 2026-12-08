@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- endif -%}
+    <title>{{ page_title }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: number: current_page }}{% endif %}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+    {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+    {% render 'meta-tags' %}
+    {%- liquid
+      assign body_font = settings.type_body_font
+      assign body_font_bold = body_font | font_modify: 'weight', 'bold'
+      assign body_font_extra = body_font | font_modify: 'weight', '800'
+    -%}
+    <style>
+      {{ body_font | font_face: font_display: 'swap' }}
+      {{ body_font_bold | font_face: font_display: 'swap' }}
+      {{ body_font_extra | font_face: font_display: 'swap' }}
+      :root {
+        --brand-dark: {{ settings.color_dark }};
+        --brand-cream: {{ settings.color_cream }};
+        --brand-cream-soft: {{ settings.color_cream_soft }};
+        --brand-cream-border: {{ settings.color_border }};
+        --brand-white: #ffffff;
+        --muted: {{ settings.color_muted }};
+        --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+        --font-body-weight: {{ body_font.weight }};
+      }
+    </style>
+    {{ 'ms.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'ms.js' | asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{{ 'general.skip' | t }}</a>
+    {% sections 'header-group' %}
+    <main id="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {% sections 'footer-group' %}
+    {% section 'cart-drawer' %}
+    {% render 'search-drawer' %}
+    {% render 'whatsapp-widget' %}
+    <script>
+      window.msTheme = {
+        routes: {
+          cart_add_url: {{ routes.cart_add_url | json }},
+          cart_change_url: {{ routes.cart_change_url | json }},
+          cart_url: {{ routes.cart_url | json }},
+          root_url: {{ routes.root_url | json }},
+          predictive_search_url: {{ routes.predictive_search_url | json }}
+        },
+        openDrawer: {{ settings.cart_drawer | json }},
+        strings: {
+          adding: {{ 'products.adding' | t | json }},
+          added: {{ 'products.added' | t | json }},
+          addToCart: {{ 'products.add_to_cart' | t | json }},
+          soldOut: {{ 'products.sold_out' | t | json }}
+        }
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+<section class="impact">
+  <div class="container container--narrow">
+    <p class="impact__big" aria-hidden="true">{{ section.settings.big_text }}</p>
+    <h2 class="impact__heading">{{ section.settings.heading }}</h2>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Impact statement",
+  "settings": [
+    { "type": "text", "id": "big_text", "label": "Large text", "default": "100%" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Timeless Elegance, Crafted to Perfection." }
+  ],
+  "presets": [{ "name": "Impact statement" }]
+}
+{% endschema %}

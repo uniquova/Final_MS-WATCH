@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slideshow",
+      "settings": { "label": "Featured watches", "interval": 5.5 },
+      "blocks": {
+        "s1": { "type": "slide", "settings": { "desktop_image": "shopify://shop_images/ms-hero-1.jpg", "mobile_image": "shopify://shop_images/ms-hero-mobile-1.jpg", "subtitle": "Prestige Gold Edition", "title": "Sculpted elegance, pure prestige.", "cta": "Shop Now", "link": "shopify://products/ms-prestige-gold", "mobile_text_placement": "bottom", "mobile_theme": "dark" } },
+        "s2": { "type": "slide", "settings": { "desktop_image": "shopify://shop_images/ms-hero-2.jpg", "mobile_image": "shopify://shop_images/ms-hero-mobile-2.jpg", "subtitle": "Stealth Black Edition", "title": "Mastery in every shadow.", "cta": "Explore Now", "link": "shopify://products/ms-stealth-black", "mobile_text_placement": "bottom", "mobile_theme": "dark" } },
+        "s3": { "type": "slide", "settings": { "desktop_image": "shopify://shop_images/ms-hero-3.jpg", "mobile_image": "shopify://shop_images/ms-hero-mobile-3.jpg", "subtitle": "Signature Brushed Steel", "title": "Precision in every angle.", "cta": "Shop Now", "link": "shopify://products/ms-signature-silver", "mobile_text_placement": "top", "mobile_theme": "dark" } },
+        "s4": { "type": "slide", "settings": { "desktop_image": "shopify://shop_images/ms-hero-4.jpg", "mobile_image": "shopify://shop_images/ms-hero-mobile-4.jpg", "subtitle": "Rose Gold & Leather", "title": "Timeless heritage, modern grace.", "cta": "Discover More", "link": "shopify://products/ms-heritage-rose-gold", "mobile_text_placement": "bottom", "mobile_theme": "light" } },
+        "s5": { "type": "slide", "settings": { "desktop_image": "shopify://shop_images/ms-hero-5.jpg", "mobile_image": "shopify://shop_images/ms-hero-mobile-5.jpg", "subtitle": "Extreme Tactical Sports", "title": "Engineered for extreme.", "cta": "Shop Now", "link": "shopify://products/ms-extreme-sports", "mobile_text_placement": "top", "mobile_theme": "dark" } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4", "s5"]
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": { "heading": "Our Signature Watches", "link_label": "View all", "limit": 12, "columns": 5 }
+    },
+    "impact": {
+      "type": "impact-statement",
+      "settings": { "big_text": "100%", "heading": "Timeless Elegance, Crafted to Perfection." }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "FAQ's",
+        "text": "<p>Our customer support is available Monday to Friday: 11:00 AM – 5:00 PM.</p>",
+        "link_label": "Visit full FAQ & Support",
+        "link_url": "shopify://pages/faq-support"
+      },
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "What sets MS Watches apart from other brands?", "answer": "<p>MS Watches prides itself on crafting high-quality timepieces using premium materials like stainless steel, sapphire crystal, and genuine leather. Our commitment to excellence and unique designs sets us apart in the watch industry.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "How can I ensure the longevity of my MS Watches timepiece?", "answer": "<p>To maintain your MS Watches timepiece, avoid exposure to extreme conditions, regularly clean with a soft cloth, and store it in a cool, dry place. Following these care tips will help ensure the longevity of your timepiece.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "What warranty do MS Watches come with?", "answer": "<p>All MS Watches come with a 1 year warranty, ensuring peace of mind with your purchase. This warranty covers manufacturing defects and provides reliable after-sales service for our valued customers.</p>" } },
+        "q4": { "type": "question", "settings": { "question": "Can I replace the watch strap on my MS Watches timepiece?", "answer": "<p>Yes, most MS Watches feature interchangeable straps, allowing you to customize your timepiece to suit different occasions. Explore our collection of additional straps to refresh the look of your watch.</p>" } },
+        "q5": { "type": "question", "settings": { "question": "How do I contact MS Watches customer service?", "answer": "<p>Our friendly customer service team is ready to assist you. Feel free to reach out through our Contact Us page on the website or send an email to <strong>support@mswatches.in</strong>. We're here to answer any questions you have about our watches or services.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"]
+    }
+  },
+  "order": ["hero", "featured", "impact", "faq"]
+}

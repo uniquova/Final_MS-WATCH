@@ -1,0 +1,30 @@
+<div class="container">
+  <h1 class="page-title" style="padding-top:2rem">{{ 'cart.title' | t }}</h1>
+  {%- if cart.item_count > 0 -%}
+    <div class="cart-page" data-cart-page>
+      <div>{% render 'cart-lines' %}</div>
+      <form action="{{ routes.cart_url }}" method="post" class="cart-summary">
+        {%- if section.settings.show_note -%}
+          <div class="field">
+            <label for="CartNote">{{ 'cart.note' | t }}</label>
+            <textarea id="CartNote" name="note" rows="3">{{ cart.note }}</textarea>
+          </div>
+        {%- endif -%}
+        {%- if cart.cart_level_discount_applications.size > 0 -%}
+          <ul class="discounts">{%- for d in cart.cart_level_discount_applications -%}<li>{{ d.title }} (-{{ d.total_allocated_amount | money }})</li>{%- endfor -%}</ul>
+        {%- endif -%}
+        <div class="cart-total"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+        {%- if settings.cart_note != blank -%}<p class="cart-note">{{ settings.cart_note }}</p>{%- endif -%}
+        <button type="submit" name="checkout" class="btn btn--lg btn--block">{{ 'cart.checkout' | t }}</button>
+      </form>
+    </div>
+  {%- else -%}
+    <div class="cart-empty">
+      <p>{{ 'cart.empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'cart.continue' | t }}</a>
+    </div>
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Cart", "settings": [{ "type": "checkbox", "id": "show_note", "label": "Show order note", "default": false }] }
+{% endschema %}

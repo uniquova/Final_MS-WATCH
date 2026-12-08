@@ -1,0 +1,32 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ 'gift_cards.title' | t }} | {{ shop.name }}</title>
+  <style>
+    :root{--brand-dark:{{ settings.color_dark }};--brand-cream:{{ settings.color_cream }};--brand-cream-soft:{{ settings.color_cream_soft }};--brand-cream-border:{{ settings.color_border }};--brand-white:#fff;--muted:{{ settings.color_muted }};--font-body:sans-serif;--font-body-weight:500}
+  </style>
+  {{ 'ms.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+  {{ content_for_header }}
+</head>
+<body>
+  <main class="center-block">
+    <h1 class="page-title">{{ shop.name }}</h1>
+    <p class="impact__heading" style="margin:0">{{ gift_card.initial_value | money }}</p>
+    <p class="page-sub">{{ 'gift_cards.code' | t }}</p>
+    <p style="font-size:1.5rem;font-weight:700;letter-spacing:.1em">{{ gift_card.code | format_code }}</p>
+    <div id="QrCode" data-identifier="{{ gift_card.qr_identifier }}"></div>
+    <a href="{{ shop.url }}" class="btn btn--lg">{{ shop.name }}</a>
+    <button type="button" class="btn btn--secondary" onclick="window.print()">{{ 'gift_cards.print' | t }}</button>
+  </main>
+  <script>
+    window.addEventListener('load', function () {
+      var el = document.getElementById('QrCode')
+      if (window.QRCode && el) new QRCode(el, { text: el.dataset.identifier, width: 120, height: 120 })
+    })
+  </script>
+</body>
+</html>

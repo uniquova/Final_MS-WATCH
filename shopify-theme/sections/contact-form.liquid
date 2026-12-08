@@ -1,0 +1,58 @@
+<div class="page-wrap" style="padding-top:0">
+  {%- form 'contact', class: 'form-card', id: section.id -%}
+    {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+    {%- if form.posted_successfully? -%}
+      <p class="form-success" role="status">{{ section.settings.success | default: 'contact.success' }}</p>
+    {%- endif -%}
+    {%- if form.errors -%}<p class="form-error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+    <input type="hidden" name="contact[form]" value="{{ section.settings.heading | escape }}">
+    <div class="field-grid">
+      <div class="field">
+        <label for="{{ section.id }}-name">{{ 'contact.name' | t }}</label>
+        <input id="{{ section.id }}-name" type="text" name="contact[name]" autocomplete="name" required value="{{ form.name }}">
+      </div>
+      <div class="field">
+        <label for="{{ section.id }}-email">{{ 'contact.email' | t }}</label>
+        <input id="{{ section.id }}-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}">
+      </div>
+      <div class="field">
+        <label for="{{ section.id }}-phone">{{ 'contact.phone' | t }}</label>
+        <input id="{{ section.id }}-phone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}">
+      </div>
+      {%- for block in section.blocks -%}
+        <div class="field" {{ block.shopify_attributes }}>
+          {%- assign field_name = block.settings.label | handleize -%}
+          <label for="{{ section.id }}-{{ field_name }}">{{ block.settings.label }}</label>
+          <input id="{{ section.id }}-{{ field_name }}" type="{{ block.settings.type }}" name="contact[{{ block.settings.label | escape }}]"{% if block.settings.required %} required{% endif %}>
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="field">
+      <label for="{{ section.id }}-message">{{ 'contact.message' | t }}</label>
+      <textarea id="{{ section.id }}-message" name="contact[body]" rows="5">{{ form.body }}</textarea>
+    </div>
+    <div><button type="submit" class="btn btn--lg">{{ section.settings.button | default: 'Send' }}</button></div>
+  {%- endform -%}
+</div>
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Send us a message" },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Send" },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thanks for contacting us. We'll get back to you as soon as possible." }
+  ],
+  "blocks": [
+    {
+      "type": "field",
+      "name": "Extra field",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Order ID" },
+        { "type": "select", "id": "type", "label": "Type", "default": "text", "options": [{ "value": "text", "label": "Text" }, { "value": "date", "label": "Date" }, { "value": "number", "label": "Number" }] },
+        { "type": "checkbox", "id": "required", "label": "Required", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Contact form" }]
+}
+{% endschema %}

@@ -1,0 +1,165 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured = current_variant.featured_media | default: product.featured_media
+  assign savings = 0
+  if current_variant.compare_at_price > current_variant.price
+    assign savings = current_variant.compare_at_price | minus: current_variant.price
+    assign pct = savings | times: 100.0 | divided_by: current_variant.compare_at_price | round
+    assign savings_money = savings | money
+  endif
+-%}
+<div class="container" data-product data-product-json="#ProductJson-{{ section.id }}">
+  <nav class="breadcrumb" style="padding-top:1.5rem" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span class="sep">/</span>
+    {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a><span class="sep">/</span>{%- endif -%}
+    <span class="current">{{ product.title }}</span>
+  </nav>
+  <div class="product" style="padding-top:.5rem">
+    <div class="gallery">
+      <div class="gallery__main">
+        <span class="gallery__badge" data-save-badge{% if savings == 0 %} hidden{% endif %}>{%- if savings > 0 -%}{{ 'products.save_percent' | t: amount: savings_money, percent: pct }}{%- endif -%}</span>
+        {%- if featured -%}
+          {{ featured.preview_image | image_url: width: 1400 | image_tag: data-main-image: '', alt: product.title, loading: 'eager', sizes: '(min-width: 1024px) 50vw, 100vw', widths: '500, 800, 1100, 1400' }}
+          <button type="button" class="gallery__zoom" data-zoom-open aria-label="{{ 'products.zoom' | t }}">{% render 'icon', name: 'zoom', class: 'icon icon-sm' %}</button>
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag }}
+        {%- endif -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="gallery__thumbs">
+          {%- for media in product.media -%}
+            <button type="button" class="gallery__thumb" data-thumb data-media-id="{{ media.id }}" data-src="{{ media.preview_image | image_url: width: 1400 }}" aria-label="{{ media.alt | default: product.title | escape }}"{% if media.id == featured.id %} aria-current="true"{% endif %}>
+              {{ media.preview_image | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="info">
+      <div>
+        {%- if product.type != blank -%}<p class="info__type">{{ product.type }}</p>{%- endif -%}
+        <h1 class="info__title">{{ product.title }}</h1>
+        <div class="info__meta">
+          {%- if product.vendor != blank -%}<span>{{ 'products.brand' | t: vendor: product.vendor }}</span>{%- endif -%}
+          <span data-sku{% if current_variant.sku == blank %} hidden{% endif %}>· {{ 'products.sku' | t: sku: current_variant.sku }}</span>
+          <span data-stock class="{% if current_variant.available %}in-stock{% else %}out-stock{% endif %}">· {% if current_variant.available %}{{ 'products.in_stock' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</span>
+        </div>
+      </div>
+
+      <div class="info__price">
+        <span class="info__price-now" data-price>{{ current_variant.price | money }}</span>
+        <span class="info__price-was" data-compare{% if savings == 0 %} hidden{% endif %}>{{ current_variant.compare_at_price | money }}</span>
+        <span class="info__save" data-you-save{% if savings == 0 %} hidden{% endif %}>{%- if savings > 0 -%}{{ 'products.you_save' | t: amount: savings_money }}{%- endif -%}</span>
+        <span class="info__tax">{{ 'products.tax_included' | t }}</span>
+      </div>
+
+      {%- form 'product', product, class: 'js-product-form', data-main-form: '' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+        {%- if product.variants.size > 1 -%}
+          {%- for option in product.options_with_values -%}
+            <div style="margin-bottom:1.25rem">
+              <p class="label-caps">{{ option.name }}: <span data-option-label="{{ forloop.index0 }}">{{ option.selected_value }}</span></p>
+              <div class="variants" role="group" aria-label="{{ option.name | escape }}">
+                {%- for value in option.values -%}
+                  <button type="button" class="variant-btn{% unless value.available %} is-soldout{% endunless %}" data-option-index="{{ forloop.parentloop.index0 }}" data-option-value="{{ value | escape }}" aria-pressed="{% if value.selected %}true{% else %}false{% endif %}">{{ value }}</button>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+
+        <div class="qty-row">
+          <span class="label-caps">{{ 'products.quantity' | t }}</span>
+          <div class="qty" data-qty>
+            <button type="button" data-qty-step="-1" aria-label="{{ 'products.decrease' | t }}">{% render 'icon', name: 'minus', class: 'icon icon-sm' %}</button>
+            <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.quantity' | t }}">
+            <button type="button" data-qty-step="1" aria-label="{{ 'products.increase' | t }}">{% render 'icon', name: 'plus', class: 'icon icon-sm' %}</button>
+          </div>
+        </div>
+
+        <div class="buy-buttons">
+          <button type="submit" class="btn btn--lg" data-add-button{% unless current_variant.available %} disabled{% endunless %}>
+            {% render 'icon', name: 'bag', class: 'icon icon-sm' %}
+            <span>{% if current_variant.available %}{{ 'products.add_to_cart' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</span>
+          </button>
+          <button type="button" class="btn btn--lg btn--secondary" data-buy-now{% unless current_variant.available %} disabled{% endunless %}>{{ 'products.buy_now' | t }}</button>
+        </div>
+      {%- endform -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="perks">
+          {%- for block in section.blocks -%}
+            <div class="perk" {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon, class: 'icon icon-sm' %}<span>{{ block.settings.text }}</span></div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if product.description != blank -%}
+        <div class="desc">
+          <h2>{{ section.settings.description_heading }}</h2>
+          <div class="rte">{{ product.description }}</div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="{{ 'products.zoom' | t }}">
+  <button type="button" data-zoom-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  <img src="" alt="{{ product.title | escape }}" data-lightbox-img>
+</div>
+
+<script type="application/json" id="ProductJson-{{ section.id }}">
+  {
+    "variants": [
+      {%- for v in product.variants -%}
+        {
+          "id": {{ v.id }},
+          "options": {{ v.options | json }},
+          "available": {{ v.available | json }},
+          "price": {{ v.price | money | json }},
+          "compare": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},
+          "save": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | money | json }}{% else %}null{% endif %},
+          "pct": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round }}{% else %}0{% endif %},
+          "sku": {{ v.sku | json }},
+          "image": {% if v.featured_media %}{{ v.featured_media.preview_image | image_url: width: 1400 | json }}{% else %}null{% endif %},
+          "mediaId": {% if v.featured_media %}{{ v.featured_media.id }}{% else %}null{% endif %}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ],
+    "strings": {
+      "inStock": {{ 'products.in_stock' | t | json }},
+      "soldOut": {{ 'products.sold_out' | t | json }},
+      "addToCart": {{ 'products.add_to_cart' | t | json }},
+      "youSave": {{ 'products.you_save' | t | json }},
+      "savePct": {{ 'products.save_percent' | t | json }},
+      "sku": {{ 'products.sku' | t | json }}
+    }
+  }
+</script>
+{% schema %}
+{
+  "name": "Product details",
+  "settings": [
+    { "type": "text", "id": "description_heading", "label": "Description heading", "default": "Specifications & Details" }
+  ],
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "Benefit",
+      "limit": 6,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "shield", "options": [
+          { "value": "shield", "label": "Shield" },
+          { "value": "truck", "label": "Truck" },
+          { "value": "check-circle", "label": "Check" },
+          { "value": "refresh", "label": "Exchange" },
+          { "value": "headphones", "label": "Support" }
+        ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "1 Year Watch Warranty" }
+      ]
+    }
+  ]
+}
+{% endschema %}

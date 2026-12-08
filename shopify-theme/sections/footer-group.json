@@ -1,0 +1,31 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "trust": {
+      "type": "footer-trust",
+      "blocks": {
+        "t1": { "type": "item", "settings": { "icon": "refresh", "title": "Easy Exchange", "text": "Hassle-free exchanges for any manufacturing defect." } },
+        "t2": { "type": "item", "settings": { "icon": "headphones", "title": "Customer Service", "text": "Dedicated customer care when you need us." } },
+        "t3": { "type": "item", "settings": { "icon": "shield", "title": "Secure Payments", "text": "100% safe & protected checkout with UPI, Cards & COD." } }
+      },
+      "block_order": ["t1", "t2", "t3"]
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "newsletter_heading": "Sign up for new stories and personal offers",
+        "address": "<p><strong>Corporate Headquarter:</strong><br>MS Watches India<br>Unit G1/G2/G3, 127A Narkeldanga Main Road, Ground Floor, Kolkata - 700054, India<br>Email: <a href=\"mailto:support@mswatches.in\">support@mswatches.in</a> · WhatsApp: +91-8100323453</p>",
+        "copyright": "MS Watches. All rights reserved.",
+        "tagline": "Watches for Men, Women & Kids"
+      },
+      "blocks": {
+        "about": { "type": "menu", "settings": { "title": "About", "menu": "footer-about" } },
+        "policies": { "type": "menu", "settings": { "title": "Policies", "menu": "footer-policies" } },
+        "support": { "type": "menu", "settings": { "title": "Support", "menu": "footer-support" } }
+      },
+      "block_order": ["about", "policies", "support"]
+    }
+  },
+  "order": ["trust", "footer"]
+}

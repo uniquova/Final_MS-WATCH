@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.env.local
+data/.carts.json
+data/.warranties.json
+data/.orders.json
+data/.pending-payments.json
+.DS_Store
+Thumbs.db
+tsconfig.tsbuildinfo

@@ -1,0 +1,9 @@
+{%- liquid
+  assign v = variant | default: product.selected_or_first_available_variant
+-%}
+<div class="price">
+  <span class="price__now">{{ v.price | money }}</span>
+  {%- if v.compare_at_price > v.price -%}
+    <span class="price__was"><span class="visually-hidden">Regular price</span>{{ v.compare_at_price | money }}</span>
+  {%- endif -%}
+</div>

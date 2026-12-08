@@ -1,0 +1,26 @@
+[
+  {
+    "handle": "all",
+    "href": "/collections/all",
+    "title": "All Watches",
+    "image": "/uploads/products/2.jpeg"
+  },
+  {
+    "handle": "men-watches",
+    "href": "/collections/men-watches",
+    "title": "Men Watches",
+    "image": "/uploads/products/1.jpeg"
+  },
+  {
+    "handle": "women-watches",
+    "href": "/collections/women-watches",
+    "title": "Women Watches",
+    "image": "/uploads/products/5.png"
+  },
+  {
+    "handle": "best-sellers",
+    "href": "/collections/best-sellers",
+    "title": "Best Sellers",
+    "image": "/uploads/products/4.png"
+  }
+]

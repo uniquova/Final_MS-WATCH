@@ -1,0 +1,25 @@
+{%- if settings.whatsapp_enabled and settings.whatsapp_number != blank -%}
+  <div class="wa" data-wa>
+    <div class="wa__panel" id="wa-panel">
+      <div class="wa__head">
+        <span>{{ settings.whatsapp_title }}</span>
+        <button type="button" data-wa-toggle aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', class: 'icon icon-sm' %}</button>
+      </div>
+      <div class="wa__body">
+        <div class="wa__bubble">
+          <p><strong>{{ settings.whatsapp_greeting }}</strong></p>
+          <p>{{ settings.whatsapp_text }}</p>
+        </div>
+      </div>
+      <div class="wa__foot">
+        <a class="wa__chat" href="https://api.whatsapp.com/send?phone={{ settings.whatsapp_number | remove: '+' | remove: ' ' }}&text={{ settings.whatsapp_message | url_encode }}" target="_blank" rel="noopener noreferrer">
+          {% render 'icon', name: 'message', class: 'icon icon-sm' %}{{ settings.whatsapp_button }}
+        </a>
+      </div>
+    </div>
+    <button type="button" class="wa__toggle" data-wa-toggle aria-controls="wa-panel" aria-expanded="false" aria-label="{{ settings.whatsapp_title }}">
+      {% render 'icon', name: 'whatsapp', class: 'icon icon-wa' %}
+      {% render 'icon', name: 'close', class: 'icon icon-close' %}
+    </button>
+  </div>
+{%- endif -%}

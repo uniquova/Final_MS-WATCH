@@ -1,0 +1,53 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "MS Watches",
+    "theme_version": "1.0.0",
+    "theme_author": "MS Watches",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "Logo and brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "text", "id": "logo_text", "label": "Brand name next to logo", "default": "MS WATCHES" },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_dark", "label": "Brand dark", "default": "#232325" },
+      { "type": "color", "id": "color_cream", "label": "Brand cream", "default": "#f5efe6" },
+      { "type": "color", "id": "color_cream_soft", "label": "Soft cream background", "default": "#faf7f2" },
+      { "type": "color", "id": "color_border", "label": "Borders", "default": "#e6dccb" },
+      { "type": "color", "id": "color_muted", "label": "Muted text", "default": "#55555a" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "font_picker", "id": "type_body_font", "label": "Font", "default": "barlow_n5" }
+    ]
+  },
+  {
+    "name": "WhatsApp chat",
+    "settings": [
+      { "type": "checkbox", "id": "whatsapp_enabled", "label": "Show WhatsApp chat button", "default": true },
+      { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number", "info": "Country code and number, digits only", "default": "918100323453" },
+      { "type": "text", "id": "whatsapp_title", "label": "Panel title", "default": "WhatsApp Support" },
+      { "type": "text", "id": "whatsapp_greeting", "label": "Greeting", "default": "Hello there 👋" },
+      { "type": "text", "id": "whatsapp_text", "label": "Greeting text", "default": "How can we help you with your watch today?" },
+      { "type": "text", "id": "whatsapp_button", "label": "Button label", "default": "Start Chat on WhatsApp" },
+      { "type": "text", "id": "whatsapp_message", "label": "Pre-filled message", "default": "Need some assistance with MS Watches." }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "checkbox", "id": "cart_drawer", "label": "Open cart drawer after adding a product", "default": true },
+      { "type": "text", "id": "cart_note", "label": "Note under subtotal", "default": "Shipping, taxes and discount codes calculated at checkout." }
+    ]
+  }
+]

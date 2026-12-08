@@ -1,0 +1,23 @@
+<ul class="cart-items">
+  {%- for item in cart.items -%}
+    <li class="cart-item">
+      <a href="{{ item.url }}" class="cart-item__img">
+        {%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: alt: item.product.title, loading: 'lazy' }}{%- endif -%}
+      </a>
+      <div>
+        <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+        {%- unless item.product.has_only_default_variant -%}<p class="cart-item__variant">{{ item.variant.title }}</p>{%- endunless -%}
+        {%- for discount in item.line_level_discount_allocations -%}<p class="cart-item__variant">{{ discount.discount_application.title }} (-{{ discount.amount | money }})</p>{%- endfor -%}
+        <div class="cart-item__row">
+          <div class="qty">
+            <button type="button" data-line-change="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="{{ 'products.decrease' | t }}">{% render 'icon', name: 'minus', class: 'icon icon-sm' %}</button>
+            <input type="number" value="{{ item.quantity }}" min="0" data-line-input="{{ forloop.index }}" aria-label="{{ 'products.quantity' | t }}">
+            <button type="button" data-line-change="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="{{ 'products.increase' | t }}">{% render 'icon', name: 'plus', class: 'icon icon-sm' %}</button>
+          </div>
+          <span class="price__now">{{ item.final_line_price | money }}</span>
+        </div>
+        <button type="button" class="cart-item__remove" data-line-change="{{ forloop.index }}" data-qty="0">{{ 'cart.remove' | t }}</button>
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

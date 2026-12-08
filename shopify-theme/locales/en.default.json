@@ -1,0 +1,88 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "menu": "Open menu",
+    "close": "Close",
+    "search": "Search",
+    "account": "Account",
+    "cart": "Open cart",
+    "home": "Home",
+    "collections": "Collections",
+    "view_all": "View all",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{ number }}"
+  },
+  "products": {
+    "add_to_cart": "Add To Cart",
+    "adding": "Adding...",
+    "added": "Added",
+    "sold_out": "Sold Out",
+    "select_option": "Select Option",
+    "options_count": "{{ count }} options available",
+    "save": "Save {{ amount }}",
+    "save_percent": "Save {{ amount }} ({{ percent }}% OFF)",
+    "you_save": "You save {{ amount }}",
+    "tax_included": "Inclusive of all taxes",
+    "in_stock": "In Stock",
+    "brand": "Brand: {{ vendor }}",
+    "sku": "SKU: {{ sku }}",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "buy_now": "Buy Now",
+    "zoom": "Zoom image",
+    "no_image": "No image available",
+    "details": "Specifications & Details",
+    "variant": "Select Variant"
+  },
+  "collections": {
+    "count": {
+      "one": "{{ count }} watch",
+      "other": "{{ count }} watches"
+    },
+    "sort_by": "Sort by",
+    "empty": "No watches match your filters.",
+    "empty_sub": "Try clearing your active filters or explore all watches.",
+    "view_all": "View All Watches"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty",
+    "continue": "Continue shopping",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "view_cart": "View cart",
+    "remove": "Remove",
+    "note": "Order note"
+  },
+  "search": {
+    "placeholder": "Search watches...",
+    "title": "Search",
+    "results": "{{ count }} results for “{{ terms }}”",
+    "no_results": "No results for “{{ terms }}”."
+  },
+  "newsletter": {
+    "placeholder": "E-mail",
+    "subscribe": "Subscribe",
+    "success": "Thank you for subscribing to our updates!"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone number",
+    "message": "Message",
+    "send": "Send",
+    "success": "Thanks for contacting us. We'll get back to you as soon as possible."
+  },
+  "password": {
+    "enter": "Enter store using password",
+    "password": "Password",
+    "submit": "Enter"
+  },
+  "gift_cards": {
+    "title": "Your gift card",
+    "code": "Gift card code",
+    "print": "Print"
+  }
+}

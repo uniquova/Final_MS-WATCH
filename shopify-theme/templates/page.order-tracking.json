@@ -1,0 +1,1 @@
+{ "sections": { "main": { "type": "main-page", "settings": {} }, "tracking": { "type": "order-tracking", "settings": {} } }, "order": ["main", "tracking"] }

@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": { "description_heading": "Specifications & Details" },
+      "blocks": {
+        "p1": { "type": "perk", "settings": { "icon": "shield", "text": "1 Year Watch Warranty" } },
+        "p2": { "type": "perk", "settings": { "icon": "truck", "text": "Free Prepaid Shipping" } },
+        "p3": { "type": "perk", "settings": { "icon": "check-circle", "text": "Code WELCOME10: 10% OFF" } }
+      },
+      "block_order": ["p1", "p2", "p3"]
+    },
+    "related": {
+      "type": "featured-collection",
+      "settings": { "heading": "You may also like", "link_label": "View all", "limit": 5, "columns": 5 }
+    }
+  },
+  "order": ["main", "related"]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": { "text": "New Arrivals, New Offers ✨ | Exclusive Men's & Women's Watches ⌚" }
+    },
+    "header": {
+      "type": "header",
+      "settings": { "menu": "ms-main-menu" }
+    }
+  },
+  "order": ["announcement", "header"]
+}

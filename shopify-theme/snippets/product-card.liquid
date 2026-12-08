@@ -1,0 +1,45 @@
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign savings = 0
+  if variant.compare_at_price > variant.price
+    assign savings = variant.compare_at_price | minus: variant.price
+    assign savings_money = savings | money
+  endif
+  assign img1 = product.featured_media.preview_image
+  assign img2 = product.media[1].preview_image
+  assign multi = false
+  if product.variants.size > 1
+    assign multi = true
+  endif
+-%}
+<div class="card">
+  <div>
+    <a href="{{ product.url }}" class="card__media{% if img2 %} card__media--swap{% endif %}" tabindex="-1" aria-hidden="true">
+      {%- if savings > 0 -%}<span class="badge badge--save">{{ 'products.save' | t: amount: savings_money }}</span>{%- endif -%}
+      {%- unless product.available -%}<span class="badge badge--soldout">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
+      {%- if img1 -%}
+        {{ img1 | image_url: width: 600 | image_tag: class: 'card__img-1', loading: 'lazy', alt: product.title, sizes: '(min-width: 1024px) 20vw, 50vw', widths: '300, 450, 600' }}
+        {%- if img2 -%}
+          {{ img2 | image_url: width: 600 | image_tag: class: 'card__img-2', loading: 'lazy', alt: '', sizes: '(min-width: 1024px) 20vw, 50vw', widths: '300, 450, 600' }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'card__img-1' }}
+      {%- endif -%}
+    </a>
+    <div class="card__info">
+      <a href="{{ product.url }}" class="card__title">{{ product.title }}</a>
+      {% render 'price', product: product %}
+      {%- if multi -%}<p class="card__options">{{ 'products.options_count' | t: count: product.variants.size }}</p>{%- endif -%}
+    </div>
+  </div>
+  {%- if product.available == false -%}
+    <button type="button" class="btn card__btn" disabled>{{ 'products.sold_out' | t }}</button>
+  {%- elsif multi -%}
+    <a href="{{ product.url }}" class="btn card__btn">{{ 'products.select_option' | t }}</a>
+  {%- else -%}
+    {%- form 'product', product, class: 'js-product-form' -%}
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      <button type="submit" class="btn card__btn">{% render 'icon', name: 'bag', class: 'icon icon-sm' %}<span>{{ 'products.add_to_cart' | t }}</span></button>
+    {%- endform -%}
+  {%- endif -%}
+</div>
