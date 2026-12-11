@@ -5,27 +5,103 @@
     "trust": {
       "type": "footer-trust",
       "blocks": {
-        "t1": { "type": "item", "settings": { "icon": "refresh", "title": "Easy Exchange", "text": "Hassle-free exchanges for any manufacturing defect." } },
-        "t2": { "type": "item", "settings": { "icon": "headphones", "title": "Customer Service", "text": "Dedicated customer care when you need us." } },
-        "t3": { "type": "item", "settings": { "icon": "shield", "title": "Secure Payments", "text": "100% safe & protected checkout with UPI, Cards & COD." } }
+        "exchange": {
+          "type": "item",
+          "settings": {
+            "icon": "refresh",
+            "title": "Easy Exchange",
+            "text": "Hassle-free exchanges for any manufacturing defect."
+          }
+        },
+        "service": {
+          "type": "item",
+          "settings": {
+            "icon": "headphones",
+            "title": "Customer Service",
+            "text": "Dedicated customer care when you need us."
+          }
+        },
+        "payments": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure Payments",
+            "text": "100% safe & protected checkout with UPI, Cards & COD."
+          }
+        }
       },
-      "block_order": ["t1", "t2", "t3"]
+      "block_order": [
+        "exchange",
+        "service",
+        "payments"
+      ],
+      "settings": {}
     },
     "footer": {
       "type": "footer",
-      "settings": {
-        "newsletter_heading": "Sign up for new stories and personal offers",
-        "address": "<p><strong>Corporate Headquarter:</strong><br>MS Watches India<br>Unit G1/G2/G3, 127A Narkeldanga Main Road, Ground Floor, Kolkata - 700054, India<br>Email: <a href=\"mailto:support@mswatches.in\">support@mswatches.in</a> · WhatsApp: +91-8100323453</p>",
-        "copyright": "MS Watches. All rights reserved.",
-        "tagline": "Watches for Men, Women & Kids"
-      },
       "blocks": {
-        "about": { "type": "menu", "settings": { "title": "About", "menu": "footer-about" } },
-        "policies": { "type": "menu", "settings": { "title": "Policies", "menu": "footer-policies" } },
-        "support": { "type": "menu", "settings": { "title": "Support", "menu": "footer-support" } }
+        "about": {
+          "type": "links",
+          "settings": {
+            "heading": "About",
+            "link_1_label": "Our Story",
+            "link_1_url": "/pages/our-story",
+            "link_2_label": "Mission | Vision | Purpose",
+            "link_2_url": "/pages/mission-vision-purpose",
+            "link_3_label": "Our Values",
+            "link_3_url": "/pages/our-values",
+            "link_4_label": "Sustainability",
+            "link_4_url": "/pages/sustainability"
+          }
+        },
+        "policies": {
+          "type": "links",
+          "settings": {
+            "heading": "Policies",
+            "link_1_label": "Cancellation & Refund",
+            "link_1_url": "/policies/refund-policy",
+            "link_2_label": "Shipping Policy",
+            "link_2_url": "/policies/shipping-policy",
+            "link_3_label": "Privacy Policy",
+            "link_3_url": "/policies/privacy-policy",
+            "link_4_label": "Terms of Service",
+            "link_4_url": "/policies/terms-of-service"
+          }
+        },
+        "support": {
+          "type": "links",
+          "settings": {
+            "heading": "Support",
+            "link_1_label": "Track Your Order",
+            "link_1_url": "/pages/order-tracking",
+            "link_2_label": "Warranty Registration",
+            "link_2_url": "/pages/warranty-registration",
+            "link_3_label": "Adjust Your Mesh Strap",
+            "link_3_url": "/pages/how-to-adjust-your-mesh-strap",
+            "link_4_label": "User Manuals",
+            "link_4_url": "/pages/user-manuals",
+            "link_5_label": "FAQ & Support",
+            "link_5_url": "/pages/faq-support",
+            "link_6_label": "Contact Us",
+            "link_6_url": "/pages/contact-us"
+          }
+        }
       },
-      "block_order": ["about", "policies", "support"]
+      "block_order": [
+        "about",
+        "policies",
+        "support"
+      ],
+      "settings": {
+        "show_newsletter": true,
+        "newsletter_heading": "Sign up for new stories and personal offers",
+        "show_store": true,
+        "bottom_text": "Madar Gate, Ajmer, Rajasthan 305001"
+      }
     }
   },
-  "order": ["trust", "footer"]
+  "order": [
+    "trust",
+    "footer"
+  ]
 }

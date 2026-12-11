@@ -1,0 +1,18 @@
+{% doc %}
+  Renders the store logo from theme settings, or the bundled MS logo when none is uploaded.
+  @param {string} [class] - CSS class for the image
+  @param {string} [alt] - Alt text, defaults to the brand name
+  @param {string} [loading] - Image loading mode, defaults to lazy
+  @example
+  {% render 'logo', class: 'header__logo-img', loading: 'eager' %}
+{% enddoc %}
+{%- liquid
+  assign alt_text = alt | default: settings.brand_name | default: shop.name
+  assign load = loading | default: 'lazy'
+  assign css = class | default: 'logo'
+-%}
+{%- if settings.logo != blank -%}
+  {{ settings.logo | image_url: height: 160 | image_tag: class: css, alt: alt_text, loading: load }}
+{%- else -%}
+  <img src="{{ 'ms-logo.png' | asset_url }}" class="{{ css }}" alt="{{ alt_text | escape }}" width="480" height="317" loading="{{ load }}">
+{%- endif -%}

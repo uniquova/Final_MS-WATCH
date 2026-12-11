@@ -1,0 +1,69 @@
+{% doc %}
+  Coupon code form with the suggested offer shortcut and applied code chips.
+  @param {string} id - Unique id for the code input
+  @param {boolean} [show_offer] - Show the heading and suggested offer line
+  @param {string} [placeholder] - Placeholder for the code input
+  @example
+  {% render 'cart-coupons', id: 'drawer-coupon', show_offer: true %}
+{% enddoc %}
+{%- liquid
+  assign applied = cart.discount_applications | where: 'type', 'discount_code' | map: 'title' | uniq
+  assign offer = settings.coupon_code | strip | upcase
+  assign offer_applied = false
+  for applied_code in applied
+    assign applied_upper = applied_code | upcase
+    if applied_upper == offer
+      assign offer_applied = true
+    endif
+  endfor
+  assign input_placeholder = placeholder | default: ''
+  if input_placeholder == blank
+    assign input_placeholder = 'cart.coupon_placeholder' | t
+  endif
+-%}
+<div class="coupons" data-coupons data-codes="{{ applied | join: ',' | escape }}">
+  {%- if show_offer -%}
+    <div class="coupons__head">
+      <div class="coupons__intro">
+        <span class="coupons__icon">{% render 'icon', name: 'tag', class: 'icon--sm' %}</span>
+        <div>
+          <p class="coupons__title">{{ 'cart.coupons' | t }}</p>
+          {%- if offer != blank -%}
+            <p class="coupons__offer">{{ 'cart.use_code' | t }} <strong>{{ offer }}</strong> {{ settings.coupon_label }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+      {%- if offer != blank and offer_applied == false and settings.coupon_button != blank -%}
+        <button type="button" class="coupons__shortcut" data-coupon-apply="{{ offer | escape }}">{{ settings.coupon_button }}</button>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <form class="coupons__form" data-coupon-form novalidate>
+    <label for="{{ id }}" class="visually-hidden">{{ 'cart.coupon_label' | t }}</label>
+    <input
+      id="{{ id }}"
+      class="coupons__input"
+      type="text"
+      name="discount"
+      placeholder="{{ input_placeholder | escape }}"
+      autocomplete="off"
+      autocapitalize="characters"
+      spellcheck="false"
+      data-coupon-input
+    >
+    <button type="submit" class="coupons__btn">{{ 'cart.apply' | t }}</button>
+  </form>
+  <p class="coupons__error" data-coupon-error role="alert" hidden></p>
+  {%- if applied.size > 0 -%}
+    <div class="coupons__chips">
+      {%- for applied_code in applied -%}
+        <span class="coupons__chip">
+          {{ 'cart.applied' | t: code: applied_code }}
+          <button type="button" class="coupons__remove" data-coupon-remove="{{ applied_code | escape }}" aria-label="{{ 'cart.remove_code' | t: code: applied_code }}">
+            {% render 'icon', name: 'close', class: 'icon--xs' %}
+          </button>
+        </span>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>

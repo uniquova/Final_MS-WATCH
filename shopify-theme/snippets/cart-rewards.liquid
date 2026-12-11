@@ -1,0 +1,83 @@
+{% doc %}
+  Two-tier rewards bar: free shipping, then a free gift.
+  @param {number} total - Cart total in the currency subunit
+  @example
+  {% render 'cart-rewards', total: cart.total_price %}
+{% enddoc %}
+{%- liquid
+  assign ship = settings.free_shipping_threshold | default: 0 | times: 100
+  assign gift = settings.free_gift_threshold | default: 0 | times: 100
+  assign show = false
+  if settings.rewards_enabled and ship > 0 and gift > ship
+    assign show = true
+  endif
+-%}
+{%- if show -%}
+  {%- liquid
+    assign has_ship = false
+    assign has_gift = false
+    if total >= ship
+      assign has_ship = true
+    endif
+    if total >= gift
+      assign has_gift = true
+    endif
+    if total <= 0
+      assign progress = 0
+    elsif total <= ship
+      assign progress = total | times: 50.0 | divided_by: ship
+    else
+      assign span = gift | minus: ship
+      assign over = total | minus: ship
+      assign ratio = over | times: 1.0 | divided_by: span
+      if ratio > 1
+        assign ratio = 1
+      endif
+      assign progress = ratio | times: 50 | plus: 50
+    endif
+    assign progress = progress | round: 2
+    if has_ship == false
+      assign remaining = ship | minus: total | money
+      assign status = 'cart.rewards_shipping' | t: amount: remaining
+    elsif has_gift == false
+      assign remaining = gift | minus: total | money
+      assign status = 'cart.rewards_gift' | t: amount: remaining
+    else
+      assign status = 'cart.rewards_done' | t
+    endif
+  -%}
+  <div class="rewards">
+    {%- if settings.rewards_title != blank or settings.rewards_subtitle != blank -%}
+      <div class="rewards__banner">
+        {%- if settings.rewards_title != blank -%}
+          <p class="rewards__title">{{ settings.rewards_title }}</p>
+        {%- endif -%}
+        {%- if settings.rewards_subtitle != blank -%}
+          <p class="rewards__subtitle">{{ settings.rewards_subtitle }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="rewards__body">
+      <p class="rewards__status">{{ status }}</p>
+      <div class="rewards__track">
+        <div class="rewards__fill" style="width: {{ progress }}%"></div>
+        <div class="rewards__stop rewards__stop--mid{% if has_ship %} is-done{% endif %}">
+          <span class="rewards__amount">{{ ship | money_without_trailing_zeros }}</span>
+          <span class="rewards__dot">{% render 'icon', name: 'truck', class: 'icon--sm' %}</span>
+          <span class="rewards__label">{{ 'cart.free_shipping' | t }}</span>
+        </div>
+        <div class="rewards__stop rewards__stop--end{% if has_gift %} is-done is-gift{% endif %}">
+          <span class="rewards__amount">{{ gift | money_without_trailing_zeros }}</span>
+          <span class="rewards__dot">{% render 'icon', name: 'gift', class: 'icon--sm' %}</span>
+          <span class="rewards__label rewards__label--nowrap">{{ 'cart.free_gift' | t }}</span>
+        </div>
+      </div>
+      {%- if has_gift and settings.rewards_gift_message != blank -%}
+        <div class="rewards__gift">
+          {% render 'icon', name: 'check-circle', class: 'icon--xs' %}
+          <span>{{ settings.rewards_gift_message }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

@@ -1,0 +1,65 @@
+{
+  "slides": [
+    {
+      "image": "3",
+      "eyebrow": "Precision Craftsmanship",
+      "title": "Engineered Quartz Precision",
+      "description": "Driven by a calibrated Japanese quartz movement, the MS Stealth Black delivers dependable timekeeping inside a sleek matte-finished silhouette built for everyday comfort."
+    },
+    {
+      "image": "2",
+      "eyebrow": "Ergonomic Architecture",
+      "title": "Ultra-Sleek Profile & Fit",
+      "description": "At 42mm with integrated lug contours and a soft-touch silicone strap, the lightweight matte alloy case sits naturally against your wrist from morning meetings to late evenings."
+    },
+    {
+      "image": "4",
+      "eyebrow": "Anti-Glare Readability",
+      "title": "Obsidian Minimalist Dial",
+      "description": "Recessed tone-on-tone baton markers and silver-tipped hands catch ambient light cleanly beneath scratch-resistant mineral crystal glass."
+    }
+  ],
+  "specs": [
+    {
+      "label": "Case Details",
+      "value": "Matte black alloy case · 42mm diameter · Scratch-resistant mineral crystal glass · Knurled black crown"
+    },
+    {
+      "label": "Strap Details",
+      "value": "Soft-touch matte black silicone strap · 22mm width · Matte black tang buckle · Adjustable comfort fit"
+    },
+    {
+      "label": "Dial Details",
+      "value": "Minimalist matte obsidian dial · Recessed baton indices · Precision silver-tipped analog hands"
+    },
+    {
+      "label": "Movement",
+      "value": "High-accuracy Japanese quartz 3-hand analog movement · Long-life silver oxide cell"
+    },
+    {
+      "label": "Other Details",
+      "value": "3ATM splash resistance · 1 Year MS Watches manufacturing warranty · Includes gift box & care guide"
+    }
+  ],
+  "dial": {
+    "title": "STEALTH MATTE DIAL",
+    "description": "Designed with clean recessed hour markers and subtle silver-tipped hands, the matte black dial eliminates glare while preserving effortless legibility from morning meetings to late evenings.",
+    "image": "4",
+    "highlights": [
+      "Matte Anti-Glare Dial",
+      "Silver-Tipped Hands"
+    ]
+  },
+  "functionality": {
+    "title": "SEAMLESS FUNCTIONALITY",
+    "description": "Engineered for grab-and-go reliability with a precision-knurled crown and integrated lug profile that hugs the wrist naturally all day.",
+    "image": "1",
+    "callout": "Crown"
+  },
+  "strap": {
+    "title": "SOFT-TOUCH SILICONE STRAP",
+    "description": "Crafted from flexible, skin-friendly matte silicone with dual keepers, combining sweat-resistant durability with featherlight all-day comfort.",
+    "image": "2"
+  },
+  "water_rating": "3ATM"
+}

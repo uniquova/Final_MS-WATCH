@@ -1,163 +1,471 @@
 {%- liquid
-  assign current_variant = product.selected_or_first_available_variant
-  assign featured = current_variant.featured_media | default: product.featured_media
-  assign savings = 0
-  if current_variant.compare_at_price > current_variant.price
-    assign savings = current_variant.compare_at_price | minus: current_variant.price
-    assign pct = savings | times: 100.0 | divided_by: current_variant.compare_at_price | round
-    assign savings_money = savings | money
+  assign current = product.selected_or_first_available_variant
+  assign compare = current.compare_at_price | default: 0
+  assign save = 0
+  assign pct = 0
+  if compare > current.price
+    assign save = compare | minus: current.price
+    assign pct = save | times: 100.0 | divided_by: compare | round
   endif
+  assign save_money = save | money
+  assign gallery = product.media | where: 'media_type', 'image'
+  assign active_media_id = gallery.first.id
+  if current.featured_media
+    for media in gallery
+      if media.id == current.featured_media.id
+        assign active_media_id = media.id
+      endif
+    endfor
+  endif
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+  assign aplus = product.metafields.custom.aplus.value
+  assign form_id = 'ProductForm-' | append: section.id
+  assign brand = settings.brand_name | default: shop.name
+  assign tel = settings.phone_display | remove: ' ' | remove: '-'
+  assign wa_number = settings.whatsapp_number | remove: '+' | remove: ' '
 -%}
-<div class="container" data-product data-product-json="#ProductJson-{{ section.id }}">
-  <nav class="breadcrumb" style="padding-top:1.5rem" aria-label="Breadcrumb">
-    <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span class="sep">/</span>
-    {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a><span class="sep">/</span>{%- endif -%}
-    <span class="current">{{ product.title }}</span>
-  </nav>
-  <div class="product" style="padding-top:.5rem">
-    <div class="gallery">
-      <div class="gallery__main">
-        <span class="gallery__badge" data-save-badge{% if savings == 0 %} hidden{% endif %}>{%- if savings > 0 -%}{{ 'products.save_percent' | t: amount: savings_money, percent: pct }}{%- endif -%}</span>
-        {%- if featured -%}
-          {{ featured.preview_image | image_url: width: 1400 | image_tag: data-main-image: '', alt: product.title, loading: 'eager', sizes: '(min-width: 1024px) 50vw, 100vw', widths: '500, 800, 1100, 1400' }}
-          <button type="button" class="gallery__zoom" data-zoom-open aria-label="{{ 'products.zoom' | t }}">{% render 'icon', name: 'zoom', class: 'icon icon-sm' %}</button>
+<div class="pdp page-width page-width--wide" data-product data-section-id="{{ section.id }}">
+  {%- if section.settings.show_breadcrumbs -%}
+    <nav class="breadcrumbs" aria-label="{{ 'general.breadcrumbs' | t }}">
+      <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+      <span aria-hidden="true">/</span>
+      {%- if collection -%}
+        <a href="{{ collection.url }}">{{ collection.title }}</a>
+      {%- else -%}
+        <a href="{{ routes.all_products_collection_url }}">{{ 'collections.watches' | t }}</a>
+      {%- endif -%}
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ product.title }}</span>
+    </nav>
+  {%- endif -%}
+
+  <div class="pdp__grid">
+    <div class="pdp__gallery" data-gallery>
+      <div class="pdp__stage">
+        <span class="pdp__badge" data-sale-badge{% if save == 0 %} hidden{% endif %}>
+          {%- if save > 0 -%}{{ 'products.save_badge' | t: amount: save_money, percent: pct }}{%- endif -%}
+        </span>
+        {%- for media in gallery -%}
+          {%- liquid
+            assign media_alt = media.alt | default: product.title
+            assign load = 'lazy'
+            assign priority = 'auto'
+            if media.id == active_media_id
+              assign load = 'eager'
+              assign priority = 'high'
+            endif
+          -%}
+          <div class="pdp__slide" data-gallery-slide="{{ forloop.index0 }}" data-media-id="{{ media.id }}" data-zoom-src="{{ media | image_url: width: 2000 }}" data-alt="{{ media_alt | escape }}"{% unless media.id == active_media_id %} hidden{% endunless %}>
+            <button type="button" class="pdp__slide-btn" data-zoom-open aria-label="{{ 'products.zoom' | t }}">
+              {{ media | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 1400px) 560px, (min-width: 1024px) 40vw, 100vw', loading: load, fetchpriority: priority, class: 'pdp__img', alt: media_alt }}
+            </button>
+          </div>
         {%- else -%}
-          {{ 'product-1' | placeholder_svg_tag }}
+          <div class="pdp__slide">{{ 'product-1' | placeholder_svg_tag: 'pdp__img placeholder-svg' }}</div>
+        {%- endfor -%}
+        {%- if gallery.size > 0 -%}
+          <button type="button" class="pdp__zoom" data-zoom-open aria-label="{{ 'products.zoom' | t }}">
+            {% render 'icon', name: 'zoom', class: 'icon--sm' %}
+          </button>
         {%- endif -%}
       </div>
-      {%- if product.media.size > 1 -%}
-        <div class="gallery__thumbs">
-          {%- for media in product.media -%}
-            <button type="button" class="gallery__thumb" data-thumb data-media-id="{{ media.id }}" data-src="{{ media.preview_image | image_url: width: 1400 }}" aria-label="{{ media.alt | default: product.title | escape }}"{% if media.id == featured.id %} aria-current="true"{% endif %}>
-              {{ media.preview_image | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}
+      {%- if gallery.size > 1 -%}
+        <div class="pdp__thumbs">
+          {%- for media in gallery -%}
+            <button type="button" class="pdp__thumb" data-gallery-thumb="{{ forloop.index0 }}" aria-label="{{ 'products.view_image' | t: number: forloop.index }}"{% if media.id == active_media_id %} aria-current="true"{% endif %}>
+              <span class="pdp__thumb-box">{{ media | image_url: width: 160, height: 160, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}</span>
+              <span class="pdp__thumb-line" aria-hidden="true"></span>
             </button>
           {%- endfor -%}
         </div>
       {%- endif -%}
+
+      {%- if gallery.size > 0 -%}
+        {%- assign zoom_preview = gallery.first.preview_image -%}
+        <dialog class="zoom" data-zoom aria-label="{{ 'products.zoom' | t }}">
+          <button type="button" class="zoom__close" data-close-dialog aria-label="{{ 'products.close_zoom' | t }}">
+            {% render 'icon', name: 'close' %}
+          </button>
+          {%- if gallery.size > 1 -%}
+            <button type="button" class="zoom__nav zoom__nav--prev" data-zoom-step="-1" aria-label="{{ 'general.previous_slide' | t }}">
+              {% render 'icon', name: 'chevron-left' %}
+            </button>
+            <button type="button" class="zoom__nav zoom__nav--next" data-zoom-step="1" aria-label="{{ 'general.next_slide' | t }}">
+              {% render 'icon', name: 'chevron-right' %}
+            </button>
+          {%- endif -%}
+          <img
+            class="zoom__img"
+            src="{{ zoom_preview | image_url: width: 2000 }}"
+            width="{{ zoom_preview.width }}"
+            height="{{ zoom_preview.height }}"
+            alt=""
+            loading="lazy"
+            data-zoom-img
+          >
+        </dialog>
+      {%- endif -%}
     </div>
 
-    <div class="info">
-      <div>
-        {%- if product.type != blank -%}<p class="info__type">{{ product.type }}</p>{%- endif -%}
-        <h1 class="info__title">{{ product.title }}</h1>
-        <div class="info__meta">
-          {%- if product.vendor != blank -%}<span>{{ 'products.brand' | t: vendor: product.vendor }}</span>{%- endif -%}
-          <span data-sku{% if current_variant.sku == blank %} hidden{% endif %}>· {{ 'products.sku' | t: sku: current_variant.sku }}</span>
-          <span data-stock class="{% if current_variant.available %}in-stock{% else %}out-stock{% endif %}">· {% if current_variant.available %}{{ 'products.in_stock' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</span>
-        </div>
-      </div>
-
-      <div class="info__price">
-        <span class="info__price-now" data-price>{{ current_variant.price | money }}</span>
-        <span class="info__price-was" data-compare{% if savings == 0 %} hidden{% endif %}>{{ current_variant.compare_at_price | money }}</span>
-        <span class="info__save" data-you-save{% if savings == 0 %} hidden{% endif %}>{%- if savings > 0 -%}{{ 'products.you_save' | t: amount: savings_money }}{%- endif -%}</span>
-        <span class="info__tax">{{ 'products.tax_included' | t }}</span>
-      </div>
-
-      {%- form 'product', product, class: 'js-product-form', data-main-form: '' -%}
-        <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
-        {%- if product.variants.size > 1 -%}
-          {%- for option in product.options_with_values -%}
-            <div style="margin-bottom:1.25rem">
-              <p class="label-caps">{{ option.name }}: <span data-option-label="{{ forloop.index0 }}">{{ option.selected_value }}</span></p>
-              <div class="variants" role="group" aria-label="{{ option.name | escape }}">
-                {%- for value in option.values -%}
-                  <button type="button" class="variant-btn{% unless value.available %} is-soldout{% endunless %}" data-option-index="{{ forloop.parentloop.index0 }}" data-option-value="{{ value | escape }}" aria-pressed="{% if value.selected %}true{% else %}false{% endif %}">{{ value }}</button>
-                {%- endfor -%}
-              </div>
-            </div>
+    <div class="pdp__specs">
+      <p class="pdp__specs-title">{{ 'products.specifications' | t }}</p>
+      <div class="specs">
+        {%- if aplus.specs.size > 0 -%}
+          {%- for spec in aplus.specs -%}
+            <details class="specs__item">
+              <summary class="specs__q">
+                <span>{{ spec.label }}</span>
+                {% render 'icon', name: 'chevron-down', class: 'icon--sm specs__chev' %}
+              </summary>
+              <p class="specs__a">{{ spec.value }}</p>
+            </details>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'spec' -%}
+              <details class="specs__item" {{ block.shopify_attributes }}>
+                <summary class="specs__q">
+                  <span>{{ block.settings.label }}</span>
+                  {% render 'icon', name: 'chevron-down', class: 'icon--sm specs__chev' %}
+                </summary>
+                <p class="specs__a">{{ block.settings.value }}</p>
+              </details>
+            {%- endif -%}
           {%- endfor -%}
         {%- endif -%}
+      </div>
+    </div>
 
-        <div class="qty-row">
-          <span class="label-caps">{{ 'products.quantity' | t }}</span>
-          <div class="qty" data-qty>
-            <button type="button" data-qty-step="-1" aria-label="{{ 'products.decrease' | t }}">{% render 'icon', name: 'minus', class: 'icon icon-sm' %}</button>
-            <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.quantity' | t }}">
-            <button type="button" data-qty-step="1" aria-label="{{ 'products.increase' | t }}">{% render 'icon', name: 'plus', class: 'icon icon-sm' %}</button>
+    <div class="pdp__info">
+      <div>
+        {%- if product.type != blank -%}
+          <p class="pdp__type">{{ product.type }}</p>
+        {%- endif -%}
+        <h1 class="pdp__title">{{ product.title }}</h1>
+        <div class="pdp__meta">
+          {%- if product.vendor != blank -%}
+            <span>{{ 'products.brand' | t: vendor: product.vendor }}</span>
+          {%- endif -%}
+          <span data-sku data-template="{{ 'products.sku' | t: sku: '[sku]' | escape }}"{% if current.sku == blank %} hidden{% endif %}>{{ 'products.sku' | t: sku: current.sku }}</span>
+          <span class="pdp__stock{% unless current.available %} is-out{% endunless %}" data-stock data-in="{{ 'products.in_stock' | t }}" data-out="{{ 'products.sold_out' | t }}">
+            {%- if current.available -%}{{ 'products.in_stock' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+          </span>
+        </div>
+        {%- if rating != blank -%}
+          <div class="pdp__rating">
+            {% render 'stars', rating: rating.rating, scale: rating.scale_max, id: 'pdp-rating' %}
+            <span class="pdp__rating-value">{{ rating.rating | round: 1 }}</span>
+            {%- if rating_count > 0 -%}
+              <a href="#customer-reviews" class="pdp__rating-count">{{ 'products.reviews_count' | t: count: rating_count }}</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="pdp__price">
+        <span class="pdp__price-now" data-price>{{ current.price | money }}</span>
+        <s class="pdp__price-was" data-compare{% if save == 0 %} hidden{% endif %}>{% if save > 0 %}{{ compare | money }}{% endif %}</s>
+        <span class="pdp__save" data-you-save{% if save == 0 %} hidden{% endif %}>{% if save > 0 %}{{ 'products.you_save' | t: amount: save_money }}{% endif %}</span>
+        {%- if section.settings.tax_text != blank -%}
+          <span class="pdp__tax">{{ section.settings.tax_text }}</span>
+        {%- endif -%}
+      </div>
+
+      {% render 'variant-picker', product: product, current: current %}
+
+      {%- form 'product', product, id: form_id, class: 'pdp__form', data-product-form: '', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ current.id }}" data-variant-input>
+        <div class="pdp__qty-row">
+          <span class="pdp__qty-label">{{ 'products.quantity' | t }}</span>
+          <div class="qty qty--lg" data-qty-stepper>
+            <button type="button" class="qty__btn" data-qty-step="-1" aria-label="{{ 'products.decrease' | t }}">
+              {% render 'icon', name: 'minus', class: 'icon--sm' %}
+            </button>
+            <input class="qty__input" type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="{{ 'products.quantity' | t }}">
+            <button type="button" class="qty__btn" data-qty-step="1" aria-label="{{ 'products.increase' | t }}">
+              {% render 'icon', name: 'plus', class: 'icon--sm' %}
+            </button>
           </div>
         </div>
-
-        <div class="buy-buttons">
-          <button type="submit" class="btn btn--lg" data-add-button{% unless current_variant.available %} disabled{% endunless %}>
-            {% render 'icon', name: 'bag', class: 'icon icon-sm' %}
-            <span>{% if current_variant.available %}{{ 'products.add_to_cart' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</span>
+        <div class="pdp__buttons{% unless section.settings.show_buy_now %} pdp__buttons--single{% endunless %}">
+          <button
+            type="submit"
+            name="add"
+            class="pdp__add"
+            data-add-button
+            data-add-text="{{ 'products.add_to_cart' | t }}"
+            data-soldout-text="{{ 'products.sold_out' | t }}"
+            {% unless current.available %}disabled{% endunless %}
+          >
+            {% render 'icon', name: 'bag', class: 'icon--sm' %}
+            <span data-label>{%- if current.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}</span>
           </button>
-          <button type="button" class="btn btn--lg btn--secondary" data-buy-now{% unless current_variant.available %} disabled{% endunless %}>{{ 'products.buy_now' | t }}</button>
+          {%- if section.settings.show_buy_now -%}
+            <button type="submit" name="return_to" value="/checkout" class="pdp__buy" data-buy-now{% unless current.available %} disabled{% endunless %}>
+              <span data-label>{{ 'products.buy_now' | t }}</span>
+            </button>
+          {%- endif -%}
         </div>
       {%- endform -%}
 
-      {%- if section.blocks.size > 0 -%}
-        <div class="perks">
-          {%- for block in section.blocks -%}
-            <div class="perk" {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon, class: 'icon icon-sm' %}<span>{{ block.settings.text }}</span></div>
-          {%- endfor -%}
+      {%- if section.settings.trust_1 != blank or section.settings.trust_2 != blank or section.settings.trust_3 != blank -%}
+        <div class="pdp__trust">
+          {%- if section.settings.trust_1 != blank -%}
+            <p>{% render 'icon', name: 'shield', class: 'icon--sm' %}<span>{{ section.settings.trust_1 }}</span></p>
+          {%- endif -%}
+          {%- if section.settings.trust_2 != blank -%}
+            <p>{% render 'icon', name: 'truck', class: 'icon--sm' %}<span>{{ section.settings.trust_2 }}</span></p>
+          {%- endif -%}
+          {%- if section.settings.trust_3 != blank -%}
+            <p>{% render 'icon', name: 'check-circle', class: 'icon--sm' %}<span>{{ section.settings.trust_3 }}</span></p>
+          {%- endif -%}
         </div>
       {%- endif -%}
 
-      {%- if product.description != blank -%}
-        <div class="desc">
-          <h2>{{ section.settings.description_heading }}</h2>
-          <div class="rte">{{ product.description }}</div>
+      {%- if section.settings.show_delivery -%}
+        <div class="pdp__delivery">
+          {%- assign delivery_id = 'Pincode-' | append: section.id -%}
+          {% render 'delivery-check', id: delivery_id, style: 'product' %}
         </div>
       {%- endif -%}
+
+      {%- if section.settings.show_payments -%}
+        {% render 'payment-icons' %}
+      {%- endif -%}
+
+      <div class="pdp__accordions">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'accordion' -%}
+              <details class="acc" {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
+                <summary class="acc__q">
+                  <span>{{ block.settings.title }}</span>
+                  <span class="acc__chev">{% render 'icon', name: 'chevron-down', class: 'icon--sm' %}</span>
+                </summary>
+                <div class="acc__a acc__rte">{{ block.settings.content }}</div>
+              </details>
+            {%- when 'description' -%}
+              <details class="acc" {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
+                <summary class="acc__q">
+                  <span>{{ block.settings.title }}</span>
+                  <span class="acc__chev">{% render 'icon', name: 'chevron-down', class: 'icon--sm' %}</span>
+                </summary>
+                <div class="acc__a">
+                  {%- if product.description != blank -%}
+                    <div class="ms-prose">{{ product.description }}</div>
+                  {%- else -%}
+                    <p class="acc__text">{{ 'products.description_fallback' | t: brand: brand }}</p>
+                  {%- endif -%}
+                </div>
+              </details>
+            {%- when 'support' -%}
+              <details class="acc" {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
+                <summary class="acc__q">
+                  <span>{{ block.settings.title }}</span>
+                  <span class="acc__chev">{% render 'icon', name: 'chevron-down', class: 'icon--sm' %}</span>
+                </summary>
+                <div class="acc__a acc__support">
+                  <p>
+                    <strong>{{ brand }}{% if settings.legal_name != blank %} ({{ settings.legal_name }}){% endif %}</strong>
+                    {%- if settings.store_address != blank %} — {{ settings.store_address }}{% endif %}
+                  </p>
+                  {%- if settings.support_hours != blank -%}
+                    <p>{{ 'products.support_hours' | t }} {{ settings.support_hours }}</p>
+                  {%- endif -%}
+                  {%- if settings.phone_display != blank -%}
+                    <p>
+                      {{ 'products.support_whatsapp' | t }}
+                      {% if wa_number != blank -%}
+                        <a href="https://wa.me/{{ wa_number }}" target="_blank" rel="noopener">{{ settings.phone_display }}</a>
+                      {%- else -%}
+                        <a href="tel:{{ tel }}">{{ settings.phone_display }}</a>
+                      {%- endif %}
+                    </p>
+                  {%- endif -%}
+                  {%- if settings.support_email != blank -%}
+                    <p>{{ 'products.support_email' | t }} <a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a></p>
+                  {%- endif -%}
+                  <p class="acc__links">
+                    {%- for i in (1..3) -%}
+                      {%- liquid
+                        assign label_key = 'link_' | append: i | append: '_label'
+                        assign url_key = 'link_' | append: i | append: '_url'
+                      -%}
+                      {%- if block.settings[label_key] != blank -%}
+                        <a href="{{ block.settings[url_key] | default: '#' }}">{{ block.settings[label_key] }}</a>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </p>
+                </div>
+              </details>
+            {%- when '@app' -%}
+              {% render block %}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
     </div>
   </div>
+
+  <script type="application/ld+json">
+    {{ product | structured_data }}
+  </script>
 </div>
 
-<div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="{{ 'products.zoom' | t }}">
-  <button type="button" data-zoom-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
-  <img src="" alt="{{ product.title | escape }}" data-lightbox-img>
-</div>
-
-<script type="application/json" id="ProductJson-{{ section.id }}">
-  {
-    "variants": [
-      {%- for v in product.variants -%}
-        {
-          "id": {{ v.id }},
-          "options": {{ v.options | json }},
-          "available": {{ v.available | json }},
-          "price": {{ v.price | money | json }},
-          "compare": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},
-          "save": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | money | json }}{% else %}null{% endif %},
-          "pct": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round }}{% else %}0{% endif %},
-          "sku": {{ v.sku | json }},
-          "image": {% if v.featured_media %}{{ v.featured_media.preview_image | image_url: width: 1400 | json }}{% else %}null{% endif %},
-          "mediaId": {% if v.featured_media %}{{ v.featured_media.id }}{% else %}null{% endif %}
-        }{% unless forloop.last %},{% endunless %}
-      {%- endfor -%}
-    ],
-    "strings": {
-      "inStock": {{ 'products.in_stock' | t | json }},
-      "soldOut": {{ 'products.sold_out' | t | json }},
-      "addToCart": {{ 'products.add_to_cart' | t | json }},
-      "youSave": {{ 'products.you_save' | t | json }},
-      "savePct": {{ 'products.save_percent' | t | json }},
-      "sku": {{ 'products.sku' | t | json }}
-    }
-  }
-</script>
 {% schema %}
 {
-  "name": "Product details",
+  "name": "Product information",
+  "class": "product-section",
   "settings": [
-    { "type": "text", "id": "description_heading", "label": "Description heading", "default": "Specifications & Details" }
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_buy_now",
+      "label": "Show Buy Now button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tax_text",
+      "label": "Tax note",
+      "default": "Inclusive of all taxes"
+    },
+    {
+      "type": "header",
+      "content": "Trust badges"
+    },
+    {
+      "type": "text",
+      "id": "trust_1",
+      "label": "Badge 1",
+      "default": "1 Year Watch Warranty"
+    },
+    {
+      "type": "text",
+      "id": "trust_2",
+      "label": "Badge 2",
+      "default": "Free Prepaid Shipping"
+    },
+    {
+      "type": "text",
+      "id": "trust_3",
+      "label": "Badge 3",
+      "default": "Code WELCOME10: 10% OFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_delivery",
+      "label": "Show delivery check",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payments",
+      "label": "Show payment icons",
+      "default": true
+    }
   ],
   "blocks": [
     {
-      "type": "perk",
-      "name": "Benefit",
-      "limit": 6,
+      "type": "@app"
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
       "settings": [
-        { "type": "select", "id": "icon", "label": "Icon", "default": "shield", "options": [
-          { "value": "shield", "label": "Shield" },
-          { "value": "truck", "label": "Truck" },
-          { "value": "check-circle", "label": "Check" },
-          { "value": "refresh", "label": "Exchange" },
-          { "value": "headphones", "label": "Support" }
-        ] },
-        { "type": "text", "id": "text", "label": "Text", "default": "1 Year Watch Warranty" }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Details:"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Add details here.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Product Description:"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "support",
+      "name": "Customer support",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Customer Support:"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        },
+        {
+          "type": "paragraph",
+          "content": "Store details come from theme settings."
+        },
+        { "type": "text", "id": "link_1_label", "label": "Link 1 label", "default": "Warranty Registration" },
+        { "type": "url", "id": "link_1_url", "label": "Link 1" },
+        { "type": "text", "id": "link_2_label", "label": "Link 2 label", "default": "Track Order" },
+        { "type": "url", "id": "link_2_url", "label": "Link 2" },
+        { "type": "text", "id": "link_3_label", "label": "Link 3 label", "default": "Contact Us" },
+        { "type": "url", "id": "link_3_url", "label": "Link 3" }
+      ]
+    },
+    {
+      "type": "spec",
+      "name": "Specification",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Case Details"
+        },
+        {
+          "type": "textarea",
+          "id": "value",
+          "label": "Value",
+          "default": "Crafted metallic watch case"
+        },
+        {
+          "type": "paragraph",
+          "content": "Shown when the product has no specs in its custom.aplus metafield."
+        }
       ]
     }
   ]

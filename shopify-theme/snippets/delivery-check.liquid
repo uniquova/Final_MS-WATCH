@@ -1,0 +1,34 @@
+{% doc %}
+  Pincode form that shows an estimated delivery date.
+  @param {string} id - Unique id for the input
+  @param {string} [style] - product or cart
+  @example
+  {% render 'delivery-check', id: 'pdp-pincode', style: 'product' %}
+{% enddoc %}
+{%- liquid
+  assign is_cart = false
+  if style == 'cart'
+    assign is_cart = true
+  endif
+-%}
+<div class="delivery{% if is_cart %} delivery--cart{% endif %}" data-delivery data-style="{% if is_cart %}cart{% else %}product{% endif %}">
+  <p class="delivery__heading">
+    {% render 'icon', name: 'map-pin', class: 'icon--sm' %}
+    <span>{% if is_cart %}{{ 'delivery.heading_cart' | t }}{% else %}{{ 'delivery.heading' | t }}{% endif %}</span>
+  </p>
+  <form class="delivery__form" data-delivery-form novalidate>
+    <label class="visually-hidden" for="{{ id }}">{{ 'delivery.label' | t }}</label>
+    <input
+      id="{{ id }}"
+      class="delivery__input"
+      type="text"
+      inputmode="numeric"
+      maxlength="6"
+      autocomplete="postal-code"
+      placeholder="{% if is_cart %}{{ 'delivery.placeholder_cart' | t }}{% else %}{{ 'delivery.placeholder' | t }}{% endif %}"
+      data-delivery-input
+    >
+    <button type="submit" class="delivery__btn">{{ 'delivery.check' | t }}</button>
+  </form>
+  <div class="delivery__result" data-delivery-result role="status" aria-live="polite" hidden></div>
+</div>

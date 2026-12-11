@@ -1,0 +1,66 @@
+{%- if predictive_search.performed -%}
+  {%- liquid
+    assign products = predictive_search.resources.products
+    assign found_collections = predictive_search.resources.collections
+    assign terms = predictive_search.terms
+  -%}
+  <div class="ps" data-ps>
+    {%- if found_collections.size > 0 -%}
+      <div class="ps__group">
+        <p class="ps__heading">{{ 'search.collections' | t }}</p>
+        <div class="ps__chips">
+          {%- for found_collection in found_collections -%}
+            <a href="{{ found_collection.url }}" class="chip">{{ found_collection.title }}</a>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if products.size > 0 -%}
+      <div class="ps__group">
+        <p class="ps__heading">{{ 'search.watches_count' | t: count: products.size }}</p>
+        <ul class="ps__list">
+          {%- for product in products -%}
+            {%- liquid
+              assign variant = product.selected_or_first_available_variant
+              assign compare = variant.compare_at_price | default: 0
+            -%}
+            <li>
+              <a href="{{ product.url }}" class="ps__item">
+                <span class="ps__img">
+                  {%- if product.featured_media -%}
+                    {{ product.featured_media.preview_image | image_url: width: 160, height: 160, crop: 'center' | image_tag: loading: 'lazy', alt: product.title, width: 64, height: 64 }}
+                  {%- endif -%}
+                </span>
+                <span class="ps__info">
+                  <span class="ps__title">{{ product.title }}</span>
+                  <span class="ps__price">
+                    <span>{{ variant.price | money }}</span>
+                    {%- if compare > variant.price -%}
+                      <s>{{ compare | money }}</s>
+                    {%- endif -%}
+                  </span>
+                </span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- elsif found_collections.size == 0 -%}
+      <p class="ps__empty">{{ 'search.no_results' | t: terms: terms }}</p>
+    {%- endif -%}
+
+    <div class="ps__footer">
+      <a href="{{ routes.search_url }}?q={{ terms | url_encode }}&type=product&options%5Bprefix%5D=last" class="btn btn--dark btn--block">
+        {{ 'search.view_all' | t: terms: terms }}
+      </a>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Predictive search",
+  "settings": []
+}
+{% endschema %}

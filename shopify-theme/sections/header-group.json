@@ -4,12 +4,81 @@
   "sections": {
     "announcement": {
       "type": "announcement-bar",
-      "settings": { "text": "New Arrivals, New Offers ✨ | Exclusive Men's & Women's Watches ⌚" }
+      "settings": {
+        "text": "Watches By MS (MahaShakti Watch Company) · Madar Gate, Ajmer | Exclusive Men's & Women's Watches ⌚",
+        "speed": 28
+      }
     },
     "header": {
       "type": "header",
-      "settings": { "menu": "ms-main-menu" }
+      "blocks": {
+        "home": {
+          "type": "link",
+          "settings": {
+            "label": "Home",
+            "url": "/"
+          }
+        },
+        "all": {
+          "type": "link",
+          "settings": {
+            "label": "All Watches",
+            "url": "/collections/all"
+          }
+        },
+        "men": {
+          "type": "link",
+          "settings": {
+            "label": "Men Watches",
+            "url": "/collections/men-watches"
+          }
+        },
+        "women": {
+          "type": "link",
+          "settings": {
+            "label": "Women Watches",
+            "url": "/collections/women-watches"
+          }
+        },
+        "about": {
+          "type": "link",
+          "settings": {
+            "label": "About Us",
+            "url": "/pages/our-story"
+          }
+        },
+        "warranty": {
+          "type": "link",
+          "settings": {
+            "label": "Warranty Registration",
+            "url": "/pages/warranty-registration"
+          }
+        },
+        "tracking": {
+          "type": "link",
+          "settings": {
+            "label": "Track Order",
+            "url": "/pages/order-tracking"
+          }
+        }
+      },
+      "block_order": [
+        "home",
+        "all",
+        "men",
+        "women",
+        "about",
+        "warranty",
+        "tracking"
+      ],
+      "settings": {
+        "sticky": true,
+        "show_account": true
+      }
     }
   },
-  "order": ["announcement", "header"]
+  "order": [
+    "announcement",
+    "header"
+  ]
 }

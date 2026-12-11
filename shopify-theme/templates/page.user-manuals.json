@@ -1,0 +1,96 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "show_title": true,
+        "show_content": false,
+        "show_fallback": false
+      }
+    },
+    "manuals": {
+      "type": "user-manuals",
+      "blocks": {
+        "model_3344": {
+          "type": "manual",
+          "settings": {
+            "label": "Endurance 3344 Analog-Digital",
+            "file_names": "Image_Guide_3344_Function_1.jpg\nImage_Guide_3344_Function_2.jpg\nImage_Guide_3344_Function_3.jpg"
+          }
+        },
+        "model_3377": {
+          "type": "manual",
+          "settings": {
+            "label": "Endurance 3377 Analog-Digital",
+            "file_names": "Image_Guide_3377_Function_1.jpg\nImage_Guide_3377_Function_2.jpg\nImage_Guide_3377_Function_3.jpg"
+          }
+        },
+        "model_3388": {
+          "type": "manual",
+          "settings": {
+            "label": "Endurance 3388 Analog-Digital",
+            "file_names": "Image_Guide_3388_Function_1.jpg\nImage_Guide_3388_Function_2.jpg\nImage_Guide_3388_Function_3.jpg"
+          }
+        },
+        "model_7711": {
+          "type": "manual",
+          "settings": {
+            "label": "Endurance 7711 Analog-Digital",
+            "file_names": "Image_Guide_7711_Function_1.jpg\nImage_Guide_7711_Function_2.jpg\nImage_Guide_7711_Function_3.jpg"
+          }
+        },
+        "model_9103": {
+          "type": "manual",
+          "settings": {
+            "label": "Endurance 9103 Analog-Digital",
+            "file_names": "Image_Guide_9103_Function_1.jpg\nImage_Guide_9103_Function_2.jpg\nImage_Guide_9103_Function_3.jpg"
+          }
+        },
+        "model_9105": {
+          "type": "manual",
+          "settings": {
+            "label": "Endurance 9105 Analog-Digital",
+            "file_names": "Image_Guide_9105_Function_1.jpg\nImage_Guide_9105_Function_2.jpg\nImage_Guide_9105_Function_3.jpg"
+          }
+        },
+        "model_9107": {
+          "type": "manual",
+          "settings": {
+            "label": "Endurance 9107 Analog-Digital",
+            "file_names": "Image_Guide_9107_Function_1.jpg\nImage_Guide_9107_Function_2.jpg\nImage_Guide_9107_Function_3.jpg"
+          }
+        },
+        "model_9133": {
+          "type": "manual",
+          "settings": {
+            "label": "Endurance 9133 Analog-Digital",
+            "file_names": "Image_Guide_9133_Function_1.jpg\nImage_Guide_9133_Function_2.jpg\nImage_Guide_9133_Function_3.jpg"
+          }
+        },
+        "model_9140": {
+          "type": "manual",
+          "settings": {
+            "label": "Endurance 9140 Analog-Digital",
+            "file_names": "Image_Guide_9140_Function_1.jpg\nImage_Guide_9140_Function_2.jpg\nImage_Guide_9140_Function_3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "model_3344",
+        "model_3377",
+        "model_3388",
+        "model_7711",
+        "model_9103",
+        "model_9105",
+        "model_9107",
+        "model_9133",
+        "model_9140"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "manuals"
+  ]
+}

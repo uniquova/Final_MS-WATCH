@@ -1,0 +1,65 @@
+{
+  "slides": [
+    {
+      "image": "3",
+      "eyebrow": "Tactical Engineering",
+      "title": "Engineered Quartz Precision",
+      "description": "Built for demanding schedules and active weekends, the MS Extreme Tactical pairs shock-resistant housing with precision quartz tracking that never misses a beat."
+    },
+    {
+      "image": "2",
+      "eyebrow": "Rugged Protection",
+      "title": "Shock-Resistant Case & Strap",
+      "description": "Guard-protected crown shoulders, a recessed bezel, and ventilated heavy-duty silicone grooves handle intense workouts, travel, and 5ATM splashes."
+    },
+    {
+      "image": "4",
+      "eyebrow": "Instant Visibility",
+      "title": "Multi-Layer Tactical Dial",
+      "description": "Bold 12/3/9 Arabic numerals, high-contrast crimson accents, and a textured sub-dial give you crisp split-second legibility at a glance."
+    }
+  ],
+  "specs": [
+    {
+      "label": "Case Details",
+      "value": "Shock-resistant matte charcoal tactical case · Engraved 24-hour bezel · Protected crown"
+    },
+    {
+      "label": "Strap Details",
+      "value": "Grooved heavy-duty black sports silicone strap · Reinforced dual-prong clasp"
+    },
+    {
+      "label": "Dial Details",
+      "value": "High-contrast black tactical dial · Bold 12/3/9 numerals · Red indices & 10-20-40-50 sub-dial"
+    },
+    {
+      "label": "Movement",
+      "value": "Hybrid analog-digital precision quartz movement · Dual time & sub-second display"
+    },
+    {
+      "label": "Other Details",
+      "value": "5ATM water resistance · Shock-resistant build · 1 Year MS Watches manufacturing warranty"
+    }
+  ],
+  "dial": {
+    "title": "TACTICAL MULTI-LAYER DIAL",
+    "description": "High-visibility Arabic numerals, crimson hour accents, and a textured inner sub-dial deliver instant split-second readability in fast-moving environments.",
+    "image": "4",
+    "highlights": [
+      "24-Hour Bezel",
+      "Crimson Sub-Dial"
+    ]
+  },
+  "functionality": {
+    "title": "SEAMLESS FUNCTIONALITY",
+    "description": "Guard-protected fluted crown and sculpted bezel armor protect the mineral crystal from bumps while keeping ergonomics crisp and responsive.",
+    "image": "1",
+    "callout": "Crown"
+  },
+  "strap": {
+    "title": "RUGGED SPORTS SILICONE",
+    "description": "Ventilated, high-tensile rubber grooves lock securely through workouts, commutes, and outdoor adventures without trapping moisture.",
+    "image": "2"
+  },
+  "water_rating": "5ATM"
+}

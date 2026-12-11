@@ -1,0 +1,111 @@
+{%- liquid
+  assign form_id = 'WarrantyForm-' | append: section.id
+  assign sources = section.settings.sources | newline_to_br | split: '<br />'
+-%}
+<div class="form-shell form-shell--warranty">
+  {%- form 'contact', id: form_id, class: 'warranty' -%}
+    {%- if form.posted_successfully? -%}
+      <div class="warranty__done" role="status">
+        {% render 'icon', name: 'check-circle', class: 'warranty__done-icon' %}
+        <h2 class="warranty__done-title">{{ section.settings.success_heading }}</h2>
+        <p class="warranty__done-text">{{ section.settings.success_text }}</p>
+        <a class="btn btn--dark btn--sm" href="{{ request.path }}">{{ 'warranty.again' | t }}</a>
+      </div>
+    {%- else -%}
+      {%- if section.settings.banner != blank -%}
+        <p class="warranty__banner">{% render 'icon', name: 'shield', class: 'icon--sm' %}{{ section.settings.banner }}</p>
+      {%- endif -%}
+      <div class="form-card">
+        {%- if form.errors -%}
+          <div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <input type="hidden" name="contact[Form]" value="{{ 'warranty.form_name' | t }}">
+        <div class="field">
+          <label for="{{ form_id }}-name">{{ 'warranty.name' | t }} *</label>
+          <input class="input" id="{{ form_id }}-name" type="text" name="contact[name]" autocomplete="name" required placeholder="{{ 'warranty.name_placeholder' | t }}" value="{{ form.name }}">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="{{ form_id }}-email">{{ 'warranty.email' | t }} *</label>
+            <input class="input" id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" required placeholder="you@example.com" value="{{ form.email }}">
+          </div>
+          <div class="field">
+            <label for="{{ form_id }}-phone">{{ 'warranty.phone' | t }} *</label>
+            <input class="input" id="{{ form_id }}-phone" type="tel" name="contact[phone]" autocomplete="tel" required placeholder="+91 98XXXXXXXX" value="{{ form.phone }}">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="{{ form_id }}-order">{{ 'warranty.order' | t }} *</label>
+            <input class="input" id="{{ form_id }}-order" type="text" name="contact[Order ID]" required placeholder="{{ 'warranty.order_placeholder' | t }}">
+          </div>
+          <div class="field">
+            <label for="{{ form_id }}-model">{{ 'warranty.model' | t }} *</label>
+            <input class="input" id="{{ form_id }}-model" type="text" name="contact[Watch model]" required placeholder="{{ 'warranty.model_placeholder' | t }}">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="{{ form_id }}-date">{{ 'warranty.date' | t }} *</label>
+            <input class="input" id="{{ form_id }}-date" type="date" name="contact[Purchase date]" required max="{{ 'now' | date: '%Y-%m-%d' }}">
+          </div>
+          <div class="field">
+            <label for="{{ form_id }}-source">{{ 'warranty.source' | t }}</label>
+            <select class="select" id="{{ form_id }}-source" name="contact[Purchased from]">
+              {%- for source in sources -%}
+                {%- assign source_name = source | strip -%}
+                {%- if source_name != blank -%}
+                  <option value="{{ source_name | escape }}">{{ source_name }}</option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--dark btn--block warranty__submit">{{ 'warranty.submit' | t }}</button>
+      </div>
+    {%- endif -%}
+  {%- endform -%}
+</div>
+
+{% schema %}
+{
+  "name": "Warranty form",
+  "class": "warranty-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Registrations are sent to the store's sender email like contact form messages."
+    },
+    {
+      "type": "text",
+      "id": "banner",
+      "label": "Banner",
+      "default": "1 Year Official Manufacturing Warranty Coverage"
+    },
+    {
+      "type": "textarea",
+      "id": "sources",
+      "label": "Purchased from options",
+      "info": "One option per line.",
+      "default": "MS Watches Website\nAmazon\nFlipkart\nMyntra\nOther"
+    },
+    {
+      "type": "text",
+      "id": "success_heading",
+      "label": "Success heading",
+      "default": "Warranty Registered Successfully"
+    },
+    {
+      "type": "text",
+      "id": "success_text",
+      "label": "Success text",
+      "default": "Your 1-year MS Watches warranty registration has been received. We'll confirm it by email."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Warranty form"
+    }
+  ]
+}
+{% endschema %}

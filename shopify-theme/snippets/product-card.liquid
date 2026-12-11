@@ -1,12 +1,26 @@
+{% doc %}
+  Renders a product card: square image with hover swap, save and sold-out badges, price and an add to cart button.
+  @param {product} product - The product to show
+  @param {string} [loading] - Image loading mode, defaults to lazy
+  @param {string} [sizes] - Image sizes attribute
+  @example
+  {% render 'product-card', product: product, loading: 'eager' %}
+{% enddoc %}
 {%- liquid
   assign variant = product.selected_or_first_available_variant
+  assign price = variant.price | default: product.price
+  assign compare = variant.compare_at_price | default: 0
   assign savings = 0
-  if variant.compare_at_price > variant.price
-    assign savings = variant.compare_at_price | minus: variant.price
-    assign savings_money = savings | money
+  if compare > price
+    assign savings = compare | minus: price
   endif
-  assign img1 = product.featured_media.preview_image
-  assign img2 = product.media[1].preview_image
+  assign img = product.featured_media.preview_image
+  assign img2 = nil
+  if settings.card_hover_image and product.media.size > 1
+    assign img2 = product.media[1].preview_image
+  endif
+  assign load = loading | default: 'lazy'
+  assign img_sizes = sizes | default: '(min-width: 1024px) 22vw, (min-width: 640px) 33vw, 50vw'
   assign multi = false
   if product.variants.size > 1
     assign multi = true
@@ -15,31 +29,49 @@
 <div class="card">
   <div>
     <a href="{{ product.url }}" class="card__media{% if img2 %} card__media--swap{% endif %}" tabindex="-1" aria-hidden="true">
-      {%- if savings > 0 -%}<span class="badge badge--save">{{ 'products.save' | t: amount: savings_money }}</span>{%- endif -%}
-      {%- unless product.available -%}<span class="badge badge--soldout">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
-      {%- if img1 -%}
-        {{ img1 | image_url: width: 600 | image_tag: class: 'card__img-1', loading: 'lazy', alt: product.title, sizes: '(min-width: 1024px) 20vw, 50vw', widths: '300, 450, 600' }}
+      {%- if savings > 0 -%}
+        {%- assign savings_money = savings | money -%}
+        <span class="card__badge">{{ 'products.save_amount' | t: amount: savings_money }}</span>
+      {%- endif -%}
+      {%- unless product.available -%}
+        <span class="card__badge card__badge--muted">{{ 'products.sold_out_badge' | t }}</span>
+      {%- endunless -%}
+      {%- if img -%}
+        {{ img | image_url: width: 800 | image_tag: loading: load, widths: '240, 360, 480, 640, 800', sizes: img_sizes, class: 'card__img', alt: product.title }}
         {%- if img2 -%}
-          {{ img2 | image_url: width: 600 | image_tag: class: 'card__img-2', loading: 'lazy', alt: '', sizes: '(min-width: 1024px) 20vw, 50vw', widths: '300, 450, 600' }}
+          {{ img2 | image_url: width: 800 | image_tag: loading: 'lazy', widths: '240, 360, 480, 640, 800', sizes: img_sizes, class: 'card__img card__img--alt', alt: '' }}
         {%- endif -%}
       {%- else -%}
-        {{ 'product-1' | placeholder_svg_tag: 'card__img-1' }}
+        {{ 'product-1' | placeholder_svg_tag: 'card__placeholder' }}
       {%- endif -%}
     </a>
     <div class="card__info">
       <a href="{{ product.url }}" class="card__title">{{ product.title }}</a>
-      {% render 'price', product: product %}
-      {%- if multi -%}<p class="card__options">{{ 'products.options_count' | t: count: product.variants.size }}</p>{%- endif -%}
+      <div class="price-row">
+        <span class="price-row__now">{{ price | money }}</span>
+        {%- if compare > price -%}
+          <s class="price-row__was">{{ compare | money }}</s>
+        {%- endif -%}
+      </div>
+      {%- if multi -%}
+        <p class="card__options">{{ 'products.options_available' | t: count: product.variants.size }}</p>
+      {%- endif -%}
     </div>
   </div>
-  {%- if product.available == false -%}
-    <button type="button" class="btn card__btn" disabled>{{ 'products.sold_out' | t }}</button>
-  {%- elsif multi -%}
-    <a href="{{ product.url }}" class="btn card__btn">{{ 'products.select_option' | t }}</a>
-  {%- else -%}
-    {%- form 'product', product, class: 'js-product-form' -%}
-      <input type="hidden" name="id" value="{{ variant.id }}">
-      <button type="submit" class="btn card__btn">{% render 'icon', name: 'bag', class: 'icon icon-sm' %}<span>{{ 'products.add_to_cart' | t }}</span></button>
-    {%- endform -%}
+  {%- if settings.card_quick_add -%}
+    {%- if product.available == false -%}
+      <button type="button" class="btn btn--card" disabled>{{ 'products.sold_out' | t }}</button>
+    {%- elsif multi -%}
+      <button type="button" class="btn btn--card" data-quick-buy="{{ product.url }}">{{ 'products.select_option' | t }}</button>
+    {%- else -%}
+      {%- form 'product', product, class: 'card__form', data-product-form: '' -%}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" name="add" class="btn btn--card" data-add-button>
+          {% render 'icon', name: 'bag', class: 'icon--xs' %}
+          <span data-label>{{ 'products.card_add' | t }}</span>
+        </button>
+      {%- endform -%}
+    {%- endif -%}
   {%- endif -%}
 </div>

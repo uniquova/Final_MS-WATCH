@@ -1,27 +1,73 @@
-<div class="page-wrap" style="padding-top:0">
-  <div class="form-card">
-    <h2>{{ section.settings.heading }}</h2>
-    <div class="rte">{{ section.settings.text }}</div>
-    <div style="display:flex;flex-wrap:wrap;gap:.75rem">
-      {%- if shop.customer_accounts_enabled -%}
-        <a href="{{ routes.account_url }}" class="btn btn--lg">{{ section.settings.account_label }}</a>
-      {%- endif -%}
-      {%- if settings.whatsapp_number != blank -%}
-        <a href="https://api.whatsapp.com/send?phone={{ settings.whatsapp_number }}&text={{ section.settings.whatsapp_message | url_encode }}" target="_blank" rel="noopener noreferrer" class="btn btn--lg btn--secondary">{{ section.settings.whatsapp_label }}</a>
+{%- assign input_id = 'TrackingInput-' | append: section.id -%}
+<div class="form-shell">
+  <div class="tracking" data-tracking data-order-url="{{ section.settings.order_url | escape }}" data-awb-url="{{ section.settings.awb_url | escape }}">
+    <div class="tracking__intro">
+      <span class="tracking__icon">{% render 'icon', name: 'package-search', class: 'icon--lg' %}</span>
+      {%- if section.settings.intro != blank -%}
+        <p class="tracking__text">{{ section.settings.intro }}</p>
       {%- endif -%}
     </div>
+    <form class="tracking__form" data-tracking-form novalidate>
+      <fieldset class="tracking__modes">
+        <legend class="visually-hidden">{{ 'tracking.mode' | t }}</legend>
+        <label class="tracking__mode">
+          <input type="radio" name="mode" value="order" checked data-label="{{ 'tracking.order_label' | t | escape }}" data-placeholder="{{ 'tracking.order_placeholder' | t | escape }}" data-error="{{ 'tracking.order_error' | t | escape }}">
+          {{ 'tracking.order_id' | t }}
+        </label>
+        <label class="tracking__mode">
+          <input type="radio" name="mode" value="awb" data-label="{{ 'tracking.awb_label' | t | escape }}" data-placeholder="{{ 'tracking.awb_placeholder' | t | escape }}" data-error="{{ 'tracking.awb_error' | t | escape }}">
+          {{ 'tracking.awb' | t }}
+        </label>
+      </fieldset>
+      <div class="field">
+        <label for="{{ input_id }}" data-tracking-label>{{ 'tracking.order_label' | t }}</label>
+        <input class="input" id="{{ input_id }}" type="text" name="value" placeholder="{{ 'tracking.order_placeholder' | t }}" autocomplete="off" aria-describedby="{{ input_id }}-error" data-tracking-input>
+      </div>
+      <p class="tracking__error" id="{{ input_id }}-error" role="alert" data-tracking-error hidden></p>
+      <button type="submit" class="tracking__submit">{{ 'tracking.submit' | t }}</button>
+      {%- if section.settings.note != blank -%}
+        <p class="tracking__note">{{ section.settings.note }}</p>
+      {%- endif -%}
+    </form>
   </div>
 </div>
+
 {% schema %}
 {
   "name": "Order tracking",
+  "class": "tracking-section",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Where is my order?" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Sign in to your account to see every order and its live shipping status. Your tracking link is also in the shipping confirmation email we send when your watch is dispatched.</p>" },
-    { "type": "text", "id": "account_label", "label": "Account button label", "default": "View my orders" },
-    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp button label", "default": "Ask on WhatsApp" },
-    { "type": "text", "id": "whatsapp_message", "label": "WhatsApp message", "default": "Hi, I'd like to track my MS Watches order." }
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Enter your Order ID or AWB number to see the latest status of your MS Watches order."
+    },
+    {
+      "type": "text",
+      "id": "order_url",
+      "label": "Order tracking URL",
+      "info": "[id] is replaced with the order ID.",
+      "default": "https://carlington.shiprocket.co/tracking/order/[id]"
+    },
+    {
+      "type": "text",
+      "id": "awb_url",
+      "label": "AWB tracking URL",
+      "info": "[id] is replaced with the AWB number.",
+      "default": "https://carlington.shiprocket.co/tracking/[id]"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note",
+      "default": "You will find your Order ID and AWB number in the email, SMS or WhatsApp we sent you."
+    }
   ],
-  "presets": [{ "name": "Order tracking" }]
+  "presets": [
+    {
+      "name": "Order tracking"
+    }
+  ]
 }
 {% endschema %}

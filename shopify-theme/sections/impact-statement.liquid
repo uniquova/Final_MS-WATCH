@@ -1,16 +1,36 @@
 <section class="impact">
-  <div class="container container--narrow">
-    <p class="impact__big" aria-hidden="true">{{ section.settings.big_text }}</p>
-    <h2 class="impact__heading">{{ section.settings.heading }}</h2>
+  <div class="impact__inner">
+    {%- if section.settings.big_text != blank -%}
+      <p class="impact__big">{{ section.settings.big_text }}</p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="impact__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
   </div>
 </section>
+
 {% schema %}
 {
   "name": "Impact statement",
+  "class": "impact-section",
   "settings": [
-    { "type": "text", "id": "big_text", "label": "Large text", "default": "100%" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Timeless Elegance, Crafted to Perfection." }
+    {
+      "type": "text",
+      "id": "big_text",
+      "label": "Large text",
+      "default": "100%"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Timeless Elegance, Crafted to Perfection."
+    }
   ],
-  "presets": [{ "name": "Impact statement" }]
+  "presets": [
+    {
+      "name": "Impact statement"
+    }
+  ]
 }
 {% endschema %}

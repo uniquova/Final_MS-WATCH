@@ -1,35 +1,69 @@
 <div class="trust">
-  <div class="container container--narrow trust__grid">
+  <div class="trust__grid footer-width">
     {%- for block in section.blocks -%}
       <div class="trust__item" {{ block.shopify_attributes }}>
-        <div class="trust__icon">{% render 'icon', name: block.settings.icon %}</div>
-        <h3>{{ block.settings.title }}</h3>
-        <p>{{ block.settings.text }}</p>
+        <span class="trust__icon">{% render 'icon', name: block.settings.icon %}</span>
+        {%- if block.settings.title != blank -%}
+          <p class="trust__title">{{ block.settings.title }}</p>
+        {%- endif -%}
+        {%- if block.settings.text != blank -%}
+          <p class="trust__text">{{ block.settings.text }}</p>
+        {%- endif -%}
       </div>
     {%- endfor -%}
   </div>
 </div>
+
 {% schema %}
 {
   "name": "Trust highlights",
-  "max_blocks": 6,
+  "class": "trust-section",
+  "settings": [],
   "blocks": [
     {
       "type": "item",
       "name": "Highlight",
       "settings": [
-        { "type": "select", "id": "icon", "label": "Icon", "default": "shield", "options": [
-          { "value": "refresh", "label": "Exchange" },
-          { "value": "headphones", "label": "Support" },
-          { "value": "shield", "label": "Shield" },
-          { "value": "truck", "label": "Truck" },
-          { "value": "check-circle", "label": "Check" }
-        ] },
-        { "type": "text", "id": "title", "label": "Title", "default": "Secure Payments" },
-        { "type": "text", "id": "text", "label": "Text", "default": "100% safe & protected checkout." }
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "refresh", "label": "Exchange" },
+            { "value": "headphones", "label": "Support" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "check-circle", "label": "Check" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "users", "label": "People" }
+          ],
+          "default": "shield"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Highlight"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
       ]
     }
   ],
-  "presets": [{ "name": "Trust highlights", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }] }]
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Trust highlights",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "refresh", "title": "Easy Exchange", "text": "Hassle-free exchanges for any manufacturing defect." } },
+        { "type": "item", "settings": { "icon": "headphones", "title": "Customer Service", "text": "Dedicated customer care when you need us." } },
+        { "type": "item", "settings": { "icon": "shield", "title": "Secure Payments", "text": "100% safe & protected checkout with UPI, Cards & COD." } }
+      ]
+    }
+  ]
 }
 {% endschema %}

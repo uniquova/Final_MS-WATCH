@@ -1,0 +1,52 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign compare = current.compare_at_price | default: 0
+-%}
+{%- if product -%}
+  <div class="qb" data-quick-buy-content data-product>
+    <button type="button" class="icon-btn modal__close" data-close-dialog aria-label="{{ 'general.close' | t }}">
+      {% render 'icon', name: 'close' %}
+    </button>
+    <div class="qb__head">
+      <div class="qb__img">
+        {%- if product.featured_media -%}
+          {{ product.featured_media | image_url: width: 160, height: 160, crop: 'center' | image_tag: alt: product.title, loading: 'eager' }}
+        {%- endif -%}
+      </div>
+      <div class="qb__info">
+        <p class="qb__title">{{ product.title }}</p>
+        <p class="qb__price">
+          <span data-price>{{ current.price | money }}</span>
+          <s data-compare{% unless compare > current.price %} hidden{% endunless %}>{% if compare > current.price %}{{ compare | money }}{% endif %}</s>
+        </p>
+      </div>
+    </div>
+
+    {% render 'variant-picker', product: product, current: current, layout: 'grid' %}
+
+    {%- form 'product', product, class: 'qb__form', data-product-form: '' -%}
+      <input type="hidden" name="id" value="{{ current.id }}" data-variant-input>
+      <input type="hidden" name="quantity" value="1">
+      <button
+        type="submit"
+        name="add"
+        class="btn btn--dark btn--block"
+        data-add-button
+        data-add-text="{{ 'products.card_add' | t }}"
+        data-soldout-text="{{ 'products.sold_out' | t }}"
+        {% unless current.available %}disabled{% endunless %}
+      >
+        {% render 'icon', name: 'bag', class: 'icon--sm' %}
+        <span data-label>{%- if current.available -%}{{ 'products.card_add' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}</span>
+      </button>
+    {%- endform -%}
+    <a href="{{ product.url }}" class="qb__link">{{ 'products.view_details' | t }}</a>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Quick buy",
+  "settings": []
+}
+{% endschema %}

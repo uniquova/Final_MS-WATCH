@@ -1,8 +1,38 @@
 {
   "current": {
-    "logo": "shopify://shop_images/ms-logo.png",
-    "favicon": "shopify://shop_images/ms-logo.png",
-    "logo_text": "MS WATCHES"
+    "logo_height": 36,
+    "brand_name": "Watches By MS",
+    "legal_name": "MahaShakti Watch Company",
+    "store_address": "MahaShakti Watch Company, Madar Gate, Ajmer, Rajasthan 305001",
+    "support_email": "support@mswatches.in",
+    "phone_display": "+91 98298 98534",
+    "support_hours": "Monday to Saturday: 11:00 AM – 8:00 PM",
+    "color_dark": "#232325",
+    "color_cream": "#f5efe6",
+    "color_cream_soft": "#faf7f2",
+    "color_border": "#e6dccb",
+    "color_muted": "#55555a",
+    "color_sale": "#dc2626",
+    "type_body_font": "barlow_n5",
+    "cart_type": "drawer",
+    "free_shipping_threshold": 999,
+    "free_gift_threshold": 1599,
+    "coupon_code": "WELCOME10",
+    "delivery_days": 5,
+    "whatsapp_enabled": true,
+    "whatsapp_number": "919829898534"
   },
-  "presets": {}
+  "presets": {
+    "Default": {
+      "logo_height": 36,
+      "brand_name": "Watches By MS",
+      "color_dark": "#232325",
+      "color_cream": "#f5efe6",
+      "color_cream_soft": "#faf7f2",
+      "color_border": "#e6dccb",
+      "color_muted": "#55555a",
+      "color_sale": "#dc2626",
+      "type_body_font": "barlow_n5"
+    }
+  }
 }

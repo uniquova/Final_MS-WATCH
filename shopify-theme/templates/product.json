@@ -2,18 +2,175 @@
   "sections": {
     "main": {
       "type": "main-product",
-      "settings": { "description_heading": "Specifications & Details" },
       "blocks": {
-        "p1": { "type": "perk", "settings": { "icon": "shield", "text": "1 Year Watch Warranty" } },
-        "p2": { "type": "perk", "settings": { "icon": "truck", "text": "Free Prepaid Shipping" } },
-        "p3": { "type": "perk", "settings": { "icon": "check-circle", "text": "Code WELCOME10: 10% OFF" } }
+        "shipping": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping:",
+            "content": "<ul><li>Free shipping on all prepaid orders pan-India (₹75 COD handling fee applies on Cash on Delivery orders).</li><li>Orders confirmed before 10:00 AM IST on weekdays generally ship the same business day.</li><li>Estimated delivery within 3–7 days from dispatch with order tracking updates.</li><li>Free 3-day exchange for any manufacturing defect or damaged item in original unused packaging.</li></ul>",
+            "open": false
+          }
+        },
+        "care": {
+          "type": "accordion",
+          "settings": {
+            "title": "Care Instructions:",
+            "content": "<ul><li>Wipe the watch case, crystal, and strap regularly with a soft, dry microfiber cloth.</li><li>Avoid direct contact with perfumes, sprays, harsh chemicals, and extreme temperatures.</li><li>Keep away from strong magnetic fields and ensure the crown is pushed in firmly.</li><li>Store your timepiece in a cool, dry place inside its protective watch box when not in use.</li></ul>",
+            "open": false
+          }
+        },
+        "support": {
+          "type": "support",
+          "settings": {
+            "title": "Customer Support:",
+            "open": false,
+            "link_1_label": "Warranty Registration",
+            "link_1_url": "/pages/warranty-registration",
+            "link_2_label": "Track Order",
+            "link_2_url": "/pages/order-tracking",
+            "link_3_label": "Contact Us",
+            "link_3_url": "/pages/contact-us"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "title": "Product Description:",
+            "open": false
+          }
+        },
+        "spec_case": {
+          "type": "spec",
+          "settings": {
+            "label": "Case Details",
+            "value": "Crafted metallic watch case · Scratch-resistant mineral crystal glass · Fluted crown"
+          }
+        },
+        "spec_strap": {
+          "type": "spec",
+          "settings": {
+            "label": "Strap Details",
+            "value": "Comfortable adjustable watch strap designed for secure everyday wear"
+          }
+        },
+        "spec_dial": {
+          "type": "spec",
+          "settings": {
+            "label": "Dial Details",
+            "value": "Precision analog dial with high-contrast hour markers and slim hands"
+          }
+        },
+        "spec_movement": {
+          "type": "spec",
+          "settings": {
+            "label": "Movement",
+            "value": "Calibrated Japanese quartz movement for reliable timekeeping"
+          }
+        },
+        "spec_other": {
+          "type": "spec",
+          "settings": {
+            "label": "Other Details",
+            "value": "Water resistant · 1 Year MS Watches manufacturing warranty · Gift box included"
+          }
+        }
       },
-      "block_order": ["p1", "p2", "p3"]
+      "block_order": [
+        "shipping",
+        "care",
+        "support",
+        "description",
+        "spec_case",
+        "spec_strap",
+        "spec_dial",
+        "spec_movement",
+        "spec_other"
+      ],
+      "settings": {
+        "show_breadcrumbs": true,
+        "show_buy_now": true,
+        "tax_text": "Inclusive of all taxes",
+        "trust_1": "1 Year Watch Warranty",
+        "trust_2": "Free Prepaid Shipping",
+        "trust_3": "Code WELCOME10: 10% OFF",
+        "show_delivery": true,
+        "show_payments": true
+      }
+    },
+    "aplus": {
+      "type": "product-aplus",
+      "settings": {
+        "show_carousel": true,
+        "show_features": true,
+        "show_water": true,
+        "water_rating": "3ATM"
+      }
+    },
+    "promise": {
+      "type": "brand-promise",
+      "blocks": {
+        "legacy": {
+          "type": "item",
+          "settings": {
+            "icon": "clock",
+            "title": "25+ Years of Legacy",
+            "text": "Crafting watches for over 25 years"
+          }
+        },
+        "customers": {
+          "type": "item",
+          "settings": {
+            "icon": "users",
+            "title": "3 Lakh+ Happy Customers",
+            "text": "Trusted in homes across India"
+          }
+        },
+        "warranty": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "1-Year Warranty",
+            "text": "Register online in minutes"
+          }
+        },
+        "shipping": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "text": "Delivered in 3–7 days"
+          }
+        }
+      },
+      "block_order": [
+        "legacy",
+        "customers",
+        "warranty",
+        "shipping"
+      ],
+      "settings": {
+        "heading": "The MS Watches Promise"
+      }
     },
     "related": {
-      "type": "featured-collection",
-      "settings": { "heading": "You may also like", "link_label": "View all", "limit": 5, "columns": 5 }
+      "type": "related-products",
+      "settings": {
+        "heading": "Explore Similar Styles",
+        "limit": 4
+      }
+    },
+    "reviews": {
+      "type": "customer-reviews",
+      "settings": {
+        "heading": "Hear From Our Customers!"
+      }
     }
   },
-  "order": ["main", "related"]
+  "order": [
+    "main",
+    "aplus",
+    "promise",
+    "related",
+    "reviews"
+  ]
 }

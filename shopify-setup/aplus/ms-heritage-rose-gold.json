@@ -1,0 +1,65 @@
+{
+  "slides": [
+    {
+      "image": "3",
+      "eyebrow": "Precision Craftsmanship",
+      "title": "Engineered Quartz Precision",
+      "description": "Calibrated with a slender Japanese quartz movement, the MS Heritage Rose Gold balances whisper-thin dress proportions with dependable daily accuracy."
+    },
+    {
+      "image": "2",
+      "eyebrow": "Tailored Proportions",
+      "title": "Slim Rose-Gold Case & Leather",
+      "description": "A mirror-polished rose-gold case profile pairs effortlessly with stitched dark espresso genuine leather that softens and conforms naturally to your wrist."
+    },
+    {
+      "image": "4",
+      "eyebrow": "Timeless Contrast",
+      "title": "Minimalist Brushed Charcoal Dial",
+      "description": "Slender silver stick indices and balanced twin hands float across a deep matte charcoal face protected by clear scratch-resistant mineral crystal."
+    }
+  ],
+  "specs": [
+    {
+      "label": "Case Details",
+      "value": "Ultra-slim polished rose-gold metallic case · 40mm diameter · Fluted rose-gold crown"
+    },
+    {
+      "label": "Strap Details",
+      "value": "Genuine dark brown smooth leather strap · Stitched edges · Rose-gold pin buckle"
+    },
+    {
+      "label": "Dial Details",
+      "value": "Deep matte charcoal-black brushed dial · Slim silver stick indices & slender hands"
+    },
+    {
+      "label": "Movement",
+      "value": "Ultra-slim Japanese quartz two-hand movement · Quiet, dependable operation"
+    },
+    {
+      "label": "Other Details",
+      "value": "3ATM splash resistance · 1 Year MS Watches manufacturing warranty · Includes gift box & care card"
+    }
+  ],
+  "dial": {
+    "title": "MINIMALIST CHARCOAL DIAL",
+    "description": "A richly brushed dark charcoal dial framed by warm rose-gold reflections creates timeless contrast, accented with slender silver markers for effortless dress elegance.",
+    "image": "4",
+    "highlights": [
+      "Brushed Black Dial",
+      "Polished Rose Bezel"
+    ]
+  },
+  "functionality": {
+    "title": "SEAMLESS FUNCTIONALITY",
+    "description": "Sleek lugs and a finely fluted crown slip smoothly beneath dress cuffs while offering effortless time adjustment whenever you need it.",
+    "image": "1",
+    "callout": "Crown"
+  },
+  "strap": {
+    "title": "GENUINE LEATHER STRAP",
+    "description": "Supple dark espresso leather with tone-on-tone stitching molds comfortably to your wrist over time, pairing classic warmth with modern durability.",
+    "image": "2"
+  },
+  "water_rating": "3ATM"
+}
