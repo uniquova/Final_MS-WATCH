@@ -19,7 +19,7 @@ A faithful Liquid port of the MS Watches Next.js storefront. Keep to this look; 
 
 ## Layout
 - Max width 1600px (1400px for footer/FAQ), 16/24/40px side padding.
-- Home: announcement marquee > dark sticky header > hero slideshow (wide banner on desktop, rounded 9:10 card over a blurred backdrop on mobile) > product grid (5 columns) > "100%" impact line > FAQ > trust row > footer.
+- Home: announcement marquee > dark sticky header > hero slideshow (wide banner on desktop, rounded 400x533 (3:4) card over a blurred backdrop on mobile) > product grid (5 columns) > "100%" impact line > FAQ > trust row > footer.
 - Product: gallery left, info right; red save badge; dark Add to cart + cream Buy now; three perks in a cream box.
 
 ## Content
