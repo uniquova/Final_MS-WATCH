@@ -9,6 +9,7 @@ interface CartContextValue {
   isSearchOpen: boolean;
   quickBuyProduct: CatalogProduct | null;
   isBusy: boolean;
+  celebrationCount: number;
   openCart: () => void;
   closeCart: () => void;
   openSearch: () => void;
@@ -42,13 +43,17 @@ export function CartProvider({
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [quickBuyProduct, setQuickBuyProduct] = useState<CatalogProduct | null>(null);
   const [isBusy, setIsBusy] = useState(false);
+  const [celebrationCount, setCelebrationCount] = useState(0);
 
   const openCart = useCallback(() => {
     setIsSearchOpen(false);
     setIsCartOpen(true);
   }, []);
 
-  const closeCart = useCallback(() => setIsCartOpen(false), []);
+  const closeCart = useCallback(() => {
+    setIsCartOpen(false);
+    setCelebrationCount(0);
+  }, []);
 
   const openSearch = useCallback(() => {
     setIsCartOpen(false);
@@ -92,7 +97,10 @@ export function CartProvider({
         });
         if (!res.ok) return false;
         await refreshCart();
-        if (openDrawer) setIsCartOpen(true);
+        if (openDrawer) {
+          setCelebrationCount((c) => c + 1);
+          setIsCartOpen(true);
+        }
         return true;
       } finally {
         setIsBusy(false);
@@ -110,13 +118,20 @@ export function CartProvider({
         body: JSON.stringify({ id: keyOrId, quantity: Math.max(0, quantity) }),
       });
       if (res.ok) {
-        const data = await res.json();
+        const data = (await res.json()) as CartState;
+        const prevTotal = cart.total_price;
+        const nextTotal = data.total_price;
+        const crossedShipping = prevTotal < 99900 && nextTotal >= 99900;
+        const crossedGift = prevTotal < 159900 && nextTotal >= 159900;
+        if (crossedShipping || crossedGift) {
+          setCelebrationCount((c) => c + 1);
+        }
         setCart(data);
       }
     } finally {
       setIsBusy(false);
     }
-  }, []);
+  }, [cart.total_price]);
 
   const applyDiscount = useCallback(
     async (code: string): Promise<{ ok: boolean; error?: string }> => {
@@ -194,6 +209,7 @@ export function CartProvider({
         isSearchOpen,
         quickBuyProduct,
         isBusy,
+        celebrationCount,
         openCart,
         closeCart,
         openSearch,

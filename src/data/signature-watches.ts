@@ -31,12 +31,32 @@ export const SIGNATURE_WATCHES: CatalogProduct[] = [
     images: [
       {
         src: '/uploads/products/1.jpeg',
-        alt: 'MS Stealth Black Silicone Analog Watch',
+        alt: 'MS Stealth Black Silicone Analog Watch — Front View',
+        width: 1600,
+        height: 1600,
+      },
+      {
+        src: '/uploads/products/1-angle.jpg',
+        alt: 'MS Stealth Black Silicone Analog Watch — Side Angle',
+        width: 1024,
+        height: 1024,
+      },
+      {
+        src: '/uploads/products/1-wrist.jpg',
+        alt: 'MS Stealth Black Silicone Analog Watch — On Wrist',
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: '/uploads/products/1-dial.jpg',
+        alt: 'MS Stealth Black Silicone Analog Watch — Dial Macro',
         width: 1000,
         height: 1000,
       },
     ],
     options: [{ name: 'Finish', position: 1, values: ['Matte Black'] }],
+    rating: 4.5,
+    review_count: 125,
   },
   {
     id: 15752033304947,
@@ -68,12 +88,32 @@ export const SIGNATURE_WATCHES: CatalogProduct[] = [
     images: [
       {
         src: '/uploads/products/2.jpeg',
-        alt: 'MS Signature Silver Octagonal Steel Watch',
+        alt: 'MS Signature Silver Octagonal Steel Watch — Front View',
+        width: 1600,
+        height: 1600,
+      },
+      {
+        src: '/uploads/products/2-studio.jpg',
+        alt: 'MS Signature Silver Octagonal Steel Watch — Studio Pedestal',
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: '/uploads/products/2-dial.jpg',
+        alt: 'MS Signature Silver Octagonal Steel Watch — Dial Macro',
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: '/uploads/products/2-bracelet.jpg',
+        alt: 'MS Signature Silver Octagonal Steel Watch — Steel Bracelet Detail',
         width: 1000,
         height: 1000,
       },
     ],
     options: [{ name: 'Finish', position: 1, values: ['Brushed Silver'] }],
+    rating: 4.8,
+    review_count: 148,
   },
   {
     id: 15752033370483,
@@ -105,12 +145,32 @@ export const SIGNATURE_WATCHES: CatalogProduct[] = [
     images: [
       {
         src: '/uploads/products/3.jpeg',
-        alt: 'MS Heritage Rose Gold & Leather Watch',
+        alt: 'MS Heritage Rose Gold & Leather Watch — Front View',
+        width: 1600,
+        height: 1600,
+      },
+      {
+        src: '/uploads/products/3-angle.jpg',
+        alt: 'MS Heritage Rose Gold & Leather Watch — Side Angle',
+        width: 1024,
+        height: 1024,
+      },
+      {
+        src: '/uploads/products/3-wrist.jpg',
+        alt: 'MS Heritage Rose Gold & Leather Watch — On Wrist',
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: '/uploads/products/3-dial.jpg',
+        alt: 'MS Heritage Rose Gold & Leather Watch — Dial Macro',
         width: 1000,
         height: 1000,
       },
     ],
     options: [{ name: 'Finish', position: 1, values: ['Rose Gold'] }],
+    rating: 4.7,
+    review_count: 112,
   },
   {
     id: 15752033436019,
@@ -142,12 +202,32 @@ export const SIGNATURE_WATCHES: CatalogProduct[] = [
     images: [
       {
         src: '/uploads/products/4.png',
-        alt: 'MS Extreme Black & Red Tactical Sports Watch',
+        alt: 'MS Extreme Black & Red Tactical Sports Watch — Front View',
+        width: 1254,
+        height: 1254,
+      },
+      {
+        src: '/uploads/products/4-angle.jpg',
+        alt: 'MS Extreme Black & Red Tactical Sports Watch — Side Angle',
+        width: 1024,
+        height: 1024,
+      },
+      {
+        src: '/uploads/products/4-studio.jpg',
+        alt: 'MS Extreme Black & Red Tactical Sports Watch — Action Studio',
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: '/uploads/products/4-dial.jpg',
+        alt: 'MS Extreme Black & Red Tactical Sports Watch — Dial Macro',
         width: 1000,
         height: 1000,
       },
     ],
     options: [{ name: 'Finish', position: 1, values: ['Black & Red'] }],
+    rating: 4.6,
+    review_count: 134,
   },
   {
     id: 15752033468787,
@@ -179,12 +259,32 @@ export const SIGNATURE_WATCHES: CatalogProduct[] = [
     images: [
       {
         src: '/uploads/products/5.png',
-        alt: 'MS Prestige Sculpted Gold Watch',
+        alt: 'MS Prestige Sculpted Gold Watch — Front View',
+        width: 1254,
+        height: 1254,
+      },
+      {
+        src: '/uploads/products/5-wrist.jpg',
+        alt: 'MS Prestige Sculpted Gold Watch — On Wrist',
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: '/uploads/products/5-dial.jpg',
+        alt: 'MS Prestige Sculpted Gold Watch — Dial Macro',
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: '/uploads/products/5-bracelet.jpg',
+        alt: 'MS Prestige Sculpted Gold Watch — Sculpted Bracelet Detail',
         width: 1000,
         height: 1000,
       },
     ],
     options: [{ name: 'Finish', position: 1, values: ['Sculpted Gold'] }],
+    rating: 4.9,
+    review_count: 164,
   },
 ];
 

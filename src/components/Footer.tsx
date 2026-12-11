@@ -44,11 +44,13 @@ export default function Footer() {
           {/* Newsletter */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-2.5">
-              <img
-                src={BRAND_INFO.logo}
-                alt={BRAND_INFO.name}
-                className="h-9 w-9 rounded-lg border border-[#e6dccb] object-cover"
-              />
+              <div className="flex items-center justify-center rounded-lg bg-[#232325] px-2 py-1 shadow-sm">
+                <img
+                  src={BRAND_INFO.logo}
+                  alt={BRAND_INFO.name}
+                  className="h-7 w-auto object-contain"
+                />
+              </div>
               <span className="text-sm font-bold uppercase tracking-[0.16em] text-[#232325]">
                 {BRAND_INFO.name}
               </span>

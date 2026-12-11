@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Minus, Plus, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
 import { formatINR, localImagePath } from '@/lib/format';
 import { useCart } from './CartContext';
+import CartRewardsBar, { FREE_SHIPPING_THRESHOLD_PAISE } from './CartRewardsBar';
 
 export default function CartPageClient() {
   const router = useRouter();
@@ -179,7 +180,8 @@ export default function CartPageClient() {
         </div>
 
         {/* Summary */}
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 space-y-4">
+          <CartRewardsBar totalPaise={cart.total_price} />
           <div className="rounded-2xl border border-[#e6dccb] bg-[#faf7f2] p-6 space-y-5">
             <h2 className="text-lg font-bold text-[#232325]">Order Summary</h2>
 
@@ -229,7 +231,11 @@ export default function CartPageClient() {
               )}
               <div className="flex justify-between text-neutral-600">
                 <span>Shipping</span>
-                <span className="font-semibold text-emerald-700">Free</span>
+                {cart.total_price >= FREE_SHIPPING_THRESHOLD_PAISE ? (
+                  <span className="font-semibold text-emerald-700">Free</span>
+                ) : (
+                  <span className="text-neutral-500">Free over ₹999</span>
+                )}
               </div>
               <div className="flex justify-between border-t border-neutral-200 pt-3 text-lg font-extrabold text-neutral-900">
                 <span>Total</span>

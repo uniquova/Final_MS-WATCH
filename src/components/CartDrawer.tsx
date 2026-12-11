@@ -17,6 +17,8 @@ import {
 import { amountToPaise, formatINR, localImagePath } from '@/lib/format';
 import type { CatalogProduct } from '@/lib/shopify/types';
 import { useCart } from './CartContext';
+import CartRewardsBar, { FREE_SHIPPING_THRESHOLD_PAISE } from './CartRewardsBar';
+import SprinkleConfetti from './SprinkleConfetti';
 
 interface PincodeResult {
   serviceable: boolean;
@@ -32,6 +34,7 @@ export default function CartDrawer() {
     cart,
     isCartOpen,
     isBusy,
+    celebrationCount,
     closeCart,
     addItem,
     updateLineQuantity,
@@ -180,9 +183,10 @@ export default function CartDrawer() {
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/55" onClick={closeCart}>
       <div
-        className="flex h-full w-full max-w-lg flex-col bg-[#faf7f2] shadow-2xl"
+        className="relative flex h-full w-full max-w-lg flex-col bg-[#faf7f2] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
+        <SprinkleConfetti trigger={celebrationCount} active={isCartOpen} />
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#e6dccb] bg-white px-5 py-4">
           <div className="flex items-center gap-2.5">
@@ -291,6 +295,9 @@ export default function CartDrawer() {
             </div>
           ) : (
             <>
+              {/* Rewards Progress Banner */}
+              <CartRewardsBar totalPaise={cart.total_price} />
+
               {/* Reserve Timer */}
               <div className="flex items-center justify-center gap-2 rounded-xl border border-[#e6dccb] bg-[#f5efe6] px-3 py-2 text-xs font-medium text-[#232325]">
                 <Clock className="h-4 w-4 text-[#232325]" />
@@ -573,7 +580,11 @@ export default function CartDrawer() {
                     )}
                     <div className="flex justify-between">
                       <span>Shipping</span>
-                      <span className="font-semibold text-emerald-700">Free</span>
+                      {cart.total_price >= FREE_SHIPPING_THRESHOLD_PAISE ? (
+                        <span className="font-semibold text-emerald-700">Free</span>
+                      ) : (
+                        <span className="text-neutral-500">Free over ₹999</span>
+                      )}
                     </div>
                     <div className="flex justify-between border-t border-neutral-100 pt-2 text-sm font-bold text-neutral-900">
                       <span>Grand total</span>

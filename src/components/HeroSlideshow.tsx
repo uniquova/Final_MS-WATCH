@@ -5,16 +5,94 @@ import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { HeroSlide } from '@/data/storefront-config';
 
+const SLIDE_INTERVAL_MS = 5500;
+
+function SlideNumberIndicators({
+  slides,
+  active,
+  onSelect,
+  lightTheme = false,
+  sizeClass = 'h-7 w-7 text-[11px] lg:h-8 lg:w-8 lg:text-xs',
+  containerClassName,
+}: {
+  slides: HeroSlide[];
+  active: number;
+  onSelect: (index: number) => void;
+  lightTheme?: boolean;
+  sizeClass?: string;
+  containerClassName: string;
+}) {
+  return (
+    <div className={`${containerClassName} opacity-85 transition-opacity hover:opacity-100`}>
+      {slides.map((s, idx) => {
+        const isActive = idx === active;
+        return (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => onSelect(idx)}
+            aria-label={`Go to slide ${idx + 1}`}
+            aria-current={isActive ? 'true' : undefined}
+            className={`relative flex shrink-0 items-center justify-center rounded-full font-medium tabular-nums backdrop-blur-[1px] transition ${sizeClass} ${lightTheme
+              ? isActive
+                ? 'bg-white/60 text-[#232325]/90'
+                : 'bg-white/35 text-[#232325]/65 hover:bg-white/65'
+              : isActive
+                ? 'bg-white/10 text-white/95'
+                : 'bg-black/10 text-white/70 hover:bg-black/20 hover:text-white/90'
+              }`}
+          >
+            <svg
+              viewBox="0 0 36 36"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+            >
+              <circle
+                cx="18"
+                cy="18"
+                r="16"
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity={lightTheme ? 0.2 : 0.25}
+                strokeWidth="1.1"
+              />
+              {isActive && (
+                <circle
+                  key={`${s.id}-${active}`}
+                  cx="18"
+                  cy="18"
+                  r="16"
+                  fill="none"
+                  pathLength={100}
+                  stroke="currentColor"
+                  strokeOpacity={lightTheme ? 0.75 : 0.85}
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeDasharray="100"
+                  strokeDashoffset="100"
+                  className="animate-hero-ring"
+                  style={{ animationDuration: `${SLIDE_INTERVAL_MS}ms` }}
+                />
+              )}
+            </svg>
+            <span className="relative z-10 leading-none">{idx + 1}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
     if (slides.length <= 1) return;
-    const id = window.setInterval(() => {
+    const id = window.setTimeout(() => {
       setActive((prev) => (prev + 1) % slides.length);
-    }, 5500);
-    return () => window.clearInterval(id);
-  }, [slides.length]);
+    }, SLIDE_INTERVAL_MS);
+    return () => window.clearTimeout(id);
+  }, [active, slides.length]);
 
   const current = slides[active] || slides[0];
   if (!current) return null;
@@ -43,32 +121,28 @@ export default function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
             />
 
             <div
-              className={`absolute inset-x-0 z-10 flex flex-col px-6 ${
-                isTopText
-                  ? 'top-0 items-center pt-6 text-center'
-                  : 'bottom-14 items-center text-center'
-              }`}
+              className={`absolute inset-x-0 z-10 flex flex-col px-6 ${isTopText
+                ? 'top-0 items-center pt-6 text-center'
+                : 'bottom-14 items-center text-center'
+                }`}
             >
               <p
-                className={`text-[11px] font-bold uppercase tracking-[0.2em] ${
-                  isLightMobile ? 'text-[#575148]' : 'text-[#e6dccb]'
-                }`}
+                className={`text-[11px] font-bold uppercase tracking-[0.2em] ${isLightMobile ? 'text-[#575148]' : 'text-[#e6dccb]'
+                  }`}
               >
                 {current.subtitle}
               </p>
               <h2
-                className={`mt-1 max-w-[300px] text-xl font-bold leading-snug ${
-                  isLightMobile ? 'text-[#232325]' : 'text-[#faf7f2]'
-                }`}
+                className={`mt-1 max-w-[300px] text-xl font-bold leading-snug ${isLightMobile ? 'text-[#232325]' : 'text-[#faf7f2]'
+                  }`}
               >
                 {current.title}
               </h2>
               <span
-                className={`mt-3 inline-flex items-center rounded-full border px-5 py-1.5 text-xs font-semibold backdrop-blur-sm ${
-                  isLightMobile
-                    ? 'border-[#232325]/45 bg-white/80 text-[#232325]'
-                    : 'border-white/55 bg-white/10 text-[#faf7f2]'
-                }`}
+                className={`mt-3 inline-flex items-center rounded-full border px-5 py-1.5 text-xs font-semibold backdrop-blur-sm ${isLightMobile
+                  ? 'border-[#232325]/45 bg-white/80 text-[#232325]'
+                  : 'border-white/55 bg-white/10 text-[#faf7f2]'
+                  }`}
               >
                 {current.cta}
               </span>
@@ -76,41 +150,25 @@ export default function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
           </Link>
 
           {slides.length > 1 && (
-            <div className="absolute bottom-3.5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
-              {slides.map((s, idx) => {
-                const isActive = idx === active;
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setActive(idx)}
-                    aria-label={`Go to slide ${idx + 1}`}
-                    className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold backdrop-blur-sm transition ${
-                      isLightMobile
-                        ? isActive
-                          ? 'border-2 border-[#232325] bg-[#232325] text-[#faf7f2] shadow-sm'
-                          : 'border border-[#232325]/35 bg-white/70 text-[#232325] hover:bg-white'
-                        : isActive
-                        ? 'border-2 border-white bg-white/25 text-white shadow-sm'
-                        : 'border border-white/50 bg-black/30 text-white/85 hover:bg-black/50'
-                    }`}
-                  >
-                    {idx + 1}
-                  </button>
-                );
-              })}
-            </div>
+            <SlideNumberIndicators
+              slides={slides}
+              active={active}
+              onSelect={setActive}
+              lightTheme={isLightMobile}
+              sizeClass="h-7 w-7 text-[11px]"
+              containerClassName="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-1.5"
+            />
           )}
         </div>
       </div>
 
       {/* Desktop Widescreen Slideshow */}
       <div className="relative hidden w-full bg-[#232325] md:block">
-        <Link href={current.href} className="block relative w-full">
+        <Link href={current.href} className="relative block w-full">
           <img
             src={current.desktopImage}
             alt={current.title}
-            className="block w-full h-auto max-h-[620px] object-cover object-center"
+            className="block h-auto max-h-[620px] w-full object-cover object-center"
           />
         </Link>
 
@@ -133,19 +191,13 @@ export default function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
               <ChevronRight className="h-5 w-5" />
             </button>
 
-            <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#232325]/60 px-3 py-1.5 backdrop-blur-sm">
-              {slides.map((s, idx) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setActive(idx)}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all ${
-                    idx === active ? 'w-6 bg-[#f5efe6]' : 'w-2 bg-white/50 hover:bg-white'
-                  }`}
-                />
-              ))}
-            </div>
+            <SlideNumberIndicators
+              slides={slides}
+              active={active}
+              onSelect={setActive}
+              sizeClass="h-7 w-7 text-[11px] lg:h-8 lg:w-8 lg:text-xs"
+              containerClassName="absolute bottom-5 right-6 z-20 flex items-center gap-2 lg:bottom-6 lg:right-9"
+            />
           </>
         )}
       </div>

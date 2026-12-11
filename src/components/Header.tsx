@@ -51,7 +51,7 @@ export default function Header() {
             <img
               src={BRAND_INFO.logo}
               alt={BRAND_INFO.name}
-              className="h-8 w-8 rounded-lg bg-white object-cover shadow-sm lg:h-9 lg:w-9 lg:border lg:border-[#e6dccb]/40"
+              className="h-8 w-auto object-contain lg:h-9"
             />
             <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.18em] text-[#f5efe6] lg:text-sm lg:tracking-[0.15em]">
               {BRAND_INFO.name}
@@ -130,7 +130,7 @@ export default function Header() {
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2">
-                <img src={BRAND_INFO.logo} alt={BRAND_INFO.name} className="h-8 w-8 rounded-md object-cover" />
+                <img src={BRAND_INFO.logo} alt={BRAND_INFO.name} className="h-8 w-auto object-contain" />
                 <span className="text-xs font-bold uppercase tracking-widest text-[#f5efe6]">{BRAND_INFO.name}</span>
               </div>
               <button

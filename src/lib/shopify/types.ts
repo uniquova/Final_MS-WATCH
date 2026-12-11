@@ -37,6 +37,8 @@ export interface CatalogProduct {
   variants: CatalogVariant[];
   images: CatalogImage[];
   options?: Array<{ name: string; position?: number; values?: string[] }>;
+  rating?: number;
+  review_count?: number;
 }
 
 export interface CatalogCollection {

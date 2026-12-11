@@ -18,8 +18,8 @@ export interface HeroSlide {
 export const BRAND_INFO = {
   name: 'Watches By MS',
   legalName: 'MahaShakti Watch Company',
-  logo: '/uploads/IMG_7884.PNG',
-  favicon: '/uploads/IMG_7884.PNG',
+  logo: '/uploads/ms-logo.png',
+  favicon: '/uploads/ms-logo.png',
   email: 'support@mswatches.in',
   whatsappNumber: '919829898534',
   whatsappDisplay: '+91 98298 98534',
