@@ -1,0 +1,36 @@
+{% doc %}
+  Renders five stars with partial fill for a rating value.
+  @param {number} rating - The rating value
+  @param {number} [scale] - The top of the rating scale, defaults to 5
+  @param {string} id - Unique id prefix for the gradients
+  @example
+  {% render 'stars', rating: 4.6, id: 'pdp-rating' %}
+{% enddoc %}
+{%- liquid
+  assign max = scale | default: 5 | times: 1.0
+  assign value = rating | times: 5.0 | divided_by: max
+  assign label = value | round: 1
+-%}
+<span class="stars" role="img" aria-label="{{ 'products.rating' | t: rating: label }}">
+  {%- for i in (1..5) -%}
+    {%- liquid
+      assign fill = value | minus: forloop.index0
+      if fill > 1
+        assign fill = 1
+      endif
+      if fill < 0
+        assign fill = 0
+      endif
+      assign pct = fill | times: 100 | round
+    -%}
+    <svg viewBox="0 0 20 20" class="stars__star" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="{{ id }}-{{ forloop.index }}" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="{{ pct }}%" stop-color="#f59e0b"/>
+          <stop offset="{{ pct }}%" stop-color="#e5e7eb"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#{{ id }}-{{ forloop.index }})" d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.16c.969 0 1.371 1.24.588 1.81l-3.366 2.445a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.539 1.118l-3.366-2.445a1 1 0 00-1.176 0l-3.366 2.445c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.065 9.384c-.783-.57-.38-1.81.588-1.81h4.16a1 1 0 00.95-.69l1.286-3.957z"/>
+    </svg>
+  {%- endfor -%}
+</span>

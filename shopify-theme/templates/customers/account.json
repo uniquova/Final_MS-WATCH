@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-account",
+      "settings": {
+        "tracking_url": "/pages/order-tracking",
+        "warranty_url": "/pages/warranty-registration"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

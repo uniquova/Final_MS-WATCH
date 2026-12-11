@@ -1,32 +1,85 @@
 {%- layout none -%}
+{%- liquid
+  assign brand = settings.brand_name | default: shop.name
+  assign card_value = gift_card.initial_value | money_without_trailing_zeros: gift_card.currency
+  assign card_balance = gift_card.balance | money: gift_card.currency
+  assign body_font = settings.type_body_font
+  assign body_font_700 = body_font | font_modify: 'weight', '700'
+-%}
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{{ 'gift_cards.title' | t }} | {{ shop.name }}</title>
-  <style>
-    :root{--brand-dark:{{ settings.color_dark }};--brand-cream:{{ settings.color_cream }};--brand-cream-soft:{{ settings.color_cream_soft }};--brand-cream-border:{{ settings.color_border }};--brand-white:#fff;--muted:{{ settings.color_muted }};--font-body:sans-serif;--font-body-weight:500}
-  </style>
-  {{ 'ms.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
-  {{ content_for_header }}
-</head>
-<body>
-  <main class="center-block">
-    <h1 class="page-title">{{ shop.name }}</h1>
-    <p class="impact__heading" style="margin:0">{{ gift_card.initial_value | money }}</p>
-    <p class="page-sub">{{ 'gift_cards.code' | t }}</p>
-    <p style="font-size:1.5rem;font-weight:700;letter-spacing:.1em">{{ gift_card.code | format_code }}</p>
-    <div id="QrCode" data-identifier="{{ gift_card.qr_identifier }}"></div>
-    <a href="{{ shop.url }}" class="btn btn--lg">{{ shop.name }}</a>
-    <button type="button" class="btn btn--secondary" onclick="window.print()">{{ 'gift_cards.print' | t }}</button>
-  </main>
-  <script>
-    window.addEventListener('load', function () {
-      var el = document.getElementById('QrCode')
-      if (window.QRCode && el) new QRCode(el, { text: el.dataset.identifier, width: 120, height: 120 })
-    })
-  </script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{ 'gift_cards.value' | t: value: card_value }} · {{ shop.name }}</title>
+    {% style %}
+      {{ body_font | font_face: font_display: 'swap' }}
+      {%- if body_font_700 %}
+        {{ body_font_700 | font_face: font_display: 'swap' }}
+      {%- endif %}
+      :root {
+        --c-dark: {{ settings.color_dark }};
+        --c-cream: {{ settings.color_cream }};
+        --c-cream-soft: {{ settings.color_cream_soft }};
+        --c-border: {{ settings.color_border }};
+        --c-muted: {{ settings.color_muted }};
+        --c-sale: {{ settings.color_sale }};
+        --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+        --font-body-weight: {{ body_font.weight }};
+        --logo-h: {{ settings.logo_height }}px;
+      }
+    {% endstyle %}
+    {{ 'ms.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body class="template-gift-card">
+    <main class="gift" id="MainContent">
+      <div class="gift__card">
+        <div class="gift__logo">{% render 'logo', class: 'gift__logo-img', alt: brand, loading: 'eager' %}</div>
+        <p class="eyebrow">{{ 'gift_cards.title' | t }}</p>
+        <h1 class="gift__value">{{ 'gift_cards.value' | t: value: card_value }}</h1>
+
+        {%- if gift_card.enabled == false -%}
+          <p class="form-message form-message--error">{{ 'gift_cards.disabled' | t }}</p>
+        {%- elsif gift_card.expired and gift_card.expires_on -%}
+          {%- assign expired_on = gift_card.expires_on | time_tag: format: 'date' -%}
+          <p class="form-message form-message--error">{{ 'gift_cards.expired' | t: date: expired_on }}</p>
+        {%- elsif gift_card.expires_on -%}
+          {%- assign expires_on = gift_card.expires_on | time_tag: format: 'date' -%}
+          <p class="gift__meta">{{ 'gift_cards.expires' | t: date: expires_on }}</p>
+        {%- endif -%}
+
+        {%- if gift_card.balance != gift_card.initial_value -%}
+          <p class="gift__meta">{{ 'gift_cards.balance' | t: value: card_balance }}</p>
+        {%- endif -%}
+
+        <div class="gift__code-wrap">
+          <label class="visually-hidden" for="GiftCardCode">{{ 'gift_cards.code' | t }}</label>
+          <input class="gift__code" id="GiftCardCode" type="text" value="{{ gift_card.code | format_code }}" readonly onfocus="this.select()">
+          <button type="button" class="btn btn--outline btn--sm" data-copy="{{ gift_card.code | format_code | escape }}" data-copied="{{ 'gift_cards.copied' | t | escape }}">{{ 'gift_cards.copy' | t }}</button>
+        </div>
+
+        {%- if gift_card.pass_url -%}
+          <a class="gift__wallet" href="{{ gift_card.pass_url }}">
+            <img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="{{ 'gift_cards.apple_wallet' | t | escape }}" loading="lazy">
+          </a>
+        {%- endif -%}
+
+        <div class="gift__actions">
+          <a class="btn btn--dark" href="{{ shop.url }}" target="_blank" rel="noopener">{{ 'gift_cards.shop' | t }}</a>
+          <button type="button" class="btn btn--outline" onclick="window.print()">{{ 'gift_cards.print' | t }}</button>
+        </div>
+      </div>
+    </main>
+    <script>
+      document.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-copy]');
+        if (!button || !navigator.clipboard) return;
+        navigator.clipboard.writeText(button.getAttribute('data-copy')).then(function () {
+          button.textContent = button.getAttribute('data-copied');
+        });
+      });
+    </script>
+  </body>
 </html>

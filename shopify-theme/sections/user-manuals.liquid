@@ -1,0 +1,94 @@
+{%- assign select_id = 'ManualSelect-' | append: section.id -%}
+<div class="manuals" data-manuals>
+  {%- if section.blocks.size > 0 -%}
+    <div class="manuals__picker">
+      <label class="manuals__label" for="{{ select_id }}">{{ 'manuals.select' | t }}</label>
+      <select class="select manuals__select" id="{{ select_id }}" data-manual-select>
+        <option value="">{{ 'manuals.choose' | t }}</option>
+        {%- for block in section.blocks -%}
+          <option value="{{ block.id }}"{% if forloop.first %} selected{% endif %}>{{ block.settings.label }}</option>
+        {%- endfor -%}
+      </select>
+    </div>
+  {%- endif -%}
+
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign file_names = block.settings.file_names | newline_to_br | split: '<br />'
+      assign shown = 0
+    -%}
+    <div class="manuals__panel" data-manual-panel="{{ block.id }}" {{ block.shopify_attributes }}{% unless forloop.first %} hidden{% endunless %}>
+      <h2 class="manuals__title">{{ block.settings.label }}</h2>
+      <div class="manuals__images">
+        {%- for i in (1..3) -%}
+          {%- assign image_key = 'image_' | append: i -%}
+          {%- assign manual_image = block.settings[image_key] -%}
+          {%- if manual_image -%}
+            {%- assign shown = shown | plus: 1 -%}
+            {{ manual_image | image_url: width: 1200 | image_tag: loading: 'lazy', class: 'manuals__img', alt: block.settings.label, widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 640px) 576px, 100vw' }}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- for file_name in file_names -%}
+          {%- assign clean_name = file_name | strip -%}
+          {%- if clean_name != blank -%}
+            {%- assign file_image = images[clean_name] -%}
+            {%- if file_image -%}
+              {%- assign shown = shown | plus: 1 -%}
+              {{ file_image | image_url: width: 1200 | image_tag: loading: 'lazy', class: 'manuals__img', alt: block.settings.label, widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 640px) 576px, 100vw' }}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if shown == 0 -%}
+          <p class="manuals__missing">{{ 'manuals.missing' | t }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "User manuals",
+  "class": "manuals-section",
+  "blocks": [
+    {
+      "type": "manual",
+      "name": "Manual",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Watch model",
+          "default": "Watch model"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Page 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Page 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Page 3"
+        },
+        {
+          "type": "textarea",
+          "id": "file_names",
+          "label": "File names",
+          "info": "Optional. Image file names from Content > Files, one per line."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "User manuals"
+    }
+  ]
+}
+{% endschema %}

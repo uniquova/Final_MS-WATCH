@@ -1,0 +1,26 @@
+{%- liquid
+  assign in_cart = cart.items | map: 'product_id' | join: ','
+  assign in_cart = ',' | append: in_cart | append: ','
+  assign shown = 0
+-%}
+<div class="cart-recs__content" data-recs-content>
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <p class="cart-recs__title">{{ 'cart.explore_more' | t }}</p>
+    <div class="cart-recs__row">
+      {%- for product in recommendations.products -%}
+        {%- assign needle = ',' | append: product.id | append: ',' -%}
+        {%- unless in_cart contains needle or shown >= 6 -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {% render 'card-mini', product: product, size: 'sm' %}
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart recommendations",
+  "settings": []
+}
+{% endschema %}

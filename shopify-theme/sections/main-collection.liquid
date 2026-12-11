@@ -1,48 +1,84 @@
-{%- paginate collection.products by section.settings.per_page -%}
-<div class="container" style="padding-top:2rem;padding-bottom:3rem">
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span class="sep">/</span>
-    <a href="{{ routes.collections_url }}">{{ 'general.collections' | t }}</a><span class="sep">/</span>
-    <span class="current">{{ collection.title }}</span>
-  </nav>
-  <div style="margin-bottom:1.5rem">
-    <h1 class="page-title">{{ collection.title }}</h1>
-    {%- if collection.description != blank -%}<div class="page-sub rte">{{ collection.description }}</div>{%- endif -%}
-  </div>
-  <div class="toolbar">
-    <span class="toolbar__count">{{ 'collections.count' | t: count: collection.products_count }}</span>
-    <form method="get" data-sort-form>
-      <label class="visually-hidden" for="SortBy">{{ 'collections.sort_by' | t }}</label>
-      <select id="SortBy" name="sort_by" onchange="this.form.submit()">
-        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-        {%- for option in collection.sort_options -%}
-          <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
-        {%- endfor -%}
-      </select>
-    </form>
-  </div>
-  {%- if collection.products.size == 0 -%}
-    <div class="empty-state">
-      <p>{{ 'collections.empty' | t }}</p>
-      <p>{{ 'collections.empty_sub' | t }}</p>
-      <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'collections.view_all' | t }}</a>
-    </div>
-  {%- else -%}
-    <div class="product-grid" style="--cols-desktop: {{ section.settings.columns }}">
-      {%- for product in collection.products -%}
-        {% render 'product-card', product: product %}
-      {%- endfor -%}
-    </div>
+{%- liquid
+  assign per_page = section.settings.products_per_page
+  assign clear_url = collection.url | append: '?sort_by=' | append: collection.sort_by
+-%}
+<div class="listing page-width">
+  {%- if section.settings.show_breadcrumbs -%}
+    <nav class="breadcrumbs listing__crumbs" aria-label="{{ 'general.breadcrumbs' | t }}">
+      <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ routes.collections_url }}">{{ 'collections.collections' | t }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ collection.title }}</span>
+    </nav>
   {%- endif -%}
-  {% render 'pagination', paginate: paginate %}
+
+  <header class="listing__head">
+    <h1 class="listing__title">{{ collection.title }}</h1>
+    {%- if section.settings.show_description and collection.description != blank -%}
+      <div class="listing__desc">{{ collection.description }}</div>
+    {%- endif -%}
+  </header>
+
+  {%- paginate collection.products by per_page -%}
+    {% render 'facets', results: collection, action: collection.url, clear_url: clear_url, count: collection.products_count, id: section.id %}
+
+    {%- if collection.products.size > 0 -%}
+      <div class="product-grid product-grid--4 listing__grid">
+        {%- for product in collection.products -%}
+          {%- liquid
+            assign card_loading = 'lazy'
+            if forloop.index <= 4
+              assign card_loading = 'eager'
+            endif
+          -%}
+          {% render 'product-card', product: product, loading: card_loading %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="listing__empty">
+        <p class="listing__empty-title">{{ 'collections.empty_heading' | t }}</p>
+        <p class="listing__empty-text">{{ 'collections.empty_text' | t }}</p>
+        <a class="listing__empty-btn" href="{{ routes.all_products_collection_url }}">{{ 'collections.view_all' | t }}</a>
+      </div>
+    {%- endif -%}
+
+    {%- if paginate.pages > 1 -%}
+      {% render 'pagination', paginate: paginate %}
+    {%- endif -%}
+  {%- endpaginate -%}
 </div>
-{%- endpaginate -%}
+
 {% schema %}
 {
-  "name": "Collection grid",
+  "name": "Collection products",
+  "class": "collection-section",
   "settings": [
-    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
-    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 3, "max": 6, "step": 1, "default": 4 }
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "paragraph",
+      "content": "Filters come from the Shopify Search & Discovery app."
+    }
   ]
 }
 {% endschema %}

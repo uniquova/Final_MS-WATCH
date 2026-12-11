@@ -1,7 +1,40 @@
-<div class="page-wrap">
-  <h1 class="page-title">{{ page.title }}</h1>
-  <div class="rte">{{ page.content }}</div>
+<div class="page-shell">
+  {%- if section.settings.show_title -%}
+    <h1 class="page-shell__title">{{ page.title }}</h1>
+  {%- endif -%}
+  {%- if section.settings.show_content -%}
+    {%- if page.content != blank -%}
+      <div class="ms-prose page-shell__body">{{ page.content }}</div>
+    {%- elsif section.settings.show_fallback -%}
+      {%- assign fallback_email = settings.support_email | default: shop.email -%}
+      <p class="page-shell__fallback">{{ 'pages.fallback_html' | t: url: routes.all_products_collection_url, email: fallback_email }}</p>
+    {%- endif -%}
+  {%- endif -%}
 </div>
+
 {% schema %}
-{ "name": "Page content", "settings": [] }
+{
+  "name": "Page content",
+  "class": "page-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show page title",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_content",
+      "label": "Show page content",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_fallback",
+      "label": "Show catalog and support links when the page is empty",
+      "default": true
+    }
+  ]
+}
 {% endschema %}

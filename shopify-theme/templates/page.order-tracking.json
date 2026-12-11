@@ -1,1 +1,20 @@
-{ "sections": { "main": { "type": "main-page", "settings": {} }, "tracking": { "type": "order-tracking", "settings": {} } }, "order": ["main", "tracking"] }
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "show_title": true,
+        "show_content": false,
+        "show_fallback": false
+      }
+    },
+    "tracking": {
+      "type": "order-tracking",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "tracking"
+  ]
+}

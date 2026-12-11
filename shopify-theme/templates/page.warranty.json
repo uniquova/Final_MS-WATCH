@@ -1,16 +1,20 @@
 {
   "sections": {
-    "main": { "type": "main-page", "settings": {} },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "show_title": true,
+        "show_content": false,
+        "show_fallback": false
+      }
+    },
     "form": {
-      "type": "contact-form",
-      "settings": { "heading": "Register your warranty", "button": "Register Warranty", "success": "Thank you! Your warranty registration has been received." },
-      "blocks": {
-        "order": { "type": "field", "settings": { "label": "Order ID", "type": "text", "required": true } },
-        "model": { "type": "field", "settings": { "label": "Watch model", "type": "text", "required": true } },
-        "date": { "type": "field", "settings": { "label": "Purchase date", "type": "date", "required": true } }
-      },
-      "block_order": ["order", "model", "date"]
+      "type": "warranty-form",
+      "settings": {}
     }
   },
-  "order": ["main", "form"]
+  "order": [
+    "main",
+    "form"
+  ]
 }

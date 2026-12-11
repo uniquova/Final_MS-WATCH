@@ -1,0 +1,366 @@
+{%- liquid
+  assign aplus = product.metafields.custom.aplus.value
+  assign gallery = product.media | where: 'media_type', 'image'
+  assign m1 = gallery[0]
+  assign m2 = gallery[1] | default: m1
+  assign m3 = gallery[2] | default: m2
+  assign m4 = gallery[3] | default: m1
+  assign brand = settings.brand_name | default: shop.name
+
+  assign slide_total = 3
+  if aplus.slides.size > 0
+    assign slide_total = aplus.slides.size
+  endif
+
+  assign dial_title = aplus.dial.title | default: section.settings.dial_title
+  assign dial_text = aplus.dial.description | default: section.settings.dial_text
+  assign dial_h1 = aplus.dial.highlights[0] | default: section.settings.dial_highlight_1
+  assign dial_h2 = aplus.dial.highlights[1] | default: section.settings.dial_highlight_2
+  assign func_title = aplus.functionality.title | default: section.settings.functionality_title
+  assign func_text = aplus.functionality.description | default: section.settings.functionality_text
+  assign func_callout = aplus.functionality.callout | default: section.settings.functionality_callout
+  assign strap_title = aplus.strap.title | default: section.settings.strap_title
+  assign strap_text = aplus.strap.description | default: section.settings.strap_text
+  assign box_title = aplus.box.title | default: section.settings.box_title
+  assign box_text = aplus.box.description | default: section.settings.box_text
+  assign box_items = section.settings.box_items | newline_to_br | split: '<br />'
+  assign water = aplus.water_rating | default: section.settings.water_rating | upcase | strip
+-%}
+<div class="aplus">
+  {%- if section.settings.show_carousel -%}
+    {%- liquid
+      assign copies = ''
+      assign slides = ''
+      assign dots = ''
+    -%}
+    {%- for i in (1..slide_total) -%}
+      {%- liquid
+        assign idx = forloop.index0
+        assign s = aplus.slides[idx]
+        case i
+          when 1
+            assign d_eyebrow = section.settings.slide_1_eyebrow
+            assign d_title = section.settings.slide_1_title
+            assign d_text = section.settings.slide_1_text
+            assign fallback = m3
+          when 2
+            assign d_eyebrow = section.settings.slide_2_eyebrow
+            assign d_title = section.settings.slide_2_title
+            assign d_text = section.settings.slide_2_text
+            assign fallback = m2
+          when 3
+            assign d_eyebrow = section.settings.slide_3_eyebrow
+            assign d_title = section.settings.slide_3_title
+            assign d_text = section.settings.slide_3_text
+            assign fallback = m4
+          else
+            assign d_eyebrow = ''
+            assign d_title = ''
+            assign d_text = ''
+            assign fallback = m1
+        endcase
+        assign s_eyebrow = s.eyebrow | default: d_eyebrow
+        assign s_title = s.title | default: d_title
+        assign s_text = s.description | default: d_text | replace: '[title]', product.title
+        assign number = forloop.index
+      -%}
+      {%- capture copy -%}
+        <div class="aplus-hero__copy" data-aplus-copy="{{ idx }}"{% unless forloop.first %} hidden{% endunless %}>
+          {%- if s_eyebrow != blank -%}<p class="aplus-hero__eyebrow">{{ s_eyebrow }}</p>{%- endif -%}
+          {%- if s_title != blank -%}<h2 class="aplus-hero__title">{{ s_title }}</h2>{%- endif -%}
+          {%- if s_text != blank -%}<p class="aplus-hero__text">{{ s_text }}</p>{%- endif -%}
+        </div>
+      {%- endcapture -%}
+      {%- capture slide -%}
+        <div class="aplus-hero__slide" data-aplus-slide="{{ idx }}"{% unless forloop.first %} hidden{% endunless %}>
+          {% render 'aplus-image', product: product, ref: s.image, fallback: fallback, class: 'aplus-hero__img', alt: s_title, sizes: '(min-width: 1024px) 55vw, 100vw', width: 1400 %}
+        </div>
+      {%- endcapture -%}
+      {%- capture dot -%}
+        <button type="button" class="aplus-hero__dot" data-aplus-dot="{{ idx }}" aria-label="{{ 'products.view_slide' | t: number: number, title: s_title }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+      {%- endcapture -%}
+      {%- liquid
+        assign copies = copies | append: copy
+        assign slides = slides | append: slide
+        assign dots = dots | append: dot
+      -%}
+    {%- endfor -%}
+    <section class="aplus-hero" data-aplus data-count="{{ slide_total }}" aria-roledescription="carousel" aria-label="{{ section.settings.carousel_label | escape }}">
+      <div class="aplus-hero__grid">
+        <div class="aplus-hero__intro">
+          <div class="aplus-hero__copies" aria-live="polite">{{ copies }}</div>
+          {%- if slide_total > 1 -%}
+            <div class="aplus-hero__controls">
+              <div class="aplus-hero__dots">{{ dots }}</div>
+              <span class="aplus-hero__counter"><span data-aplus-current>01</span> / {% if slide_total < 10 %}0{% endif %}{{ slide_total }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="aplus-hero__media">
+          <div class="aplus-hero__frame">{{ slides }}</div>
+          {%- if slide_total > 1 -%}
+            <button type="button" class="aplus-hero__arrow aplus-hero__arrow--prev" data-aplus-step="-1" aria-label="{{ 'products.previous_highlight' | t }}">
+              {% render 'icon', name: 'chevron-left', class: 'icon--sm' %}
+            </button>
+            <button type="button" class="aplus-hero__arrow aplus-hero__arrow--next" data-aplus-step="1" aria-label="{{ 'products.next_highlight' | t }}">
+              {% render 'icon', name: 'chevron-right', class: 'icon--sm' %}
+            </button>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if section.settings.show_features -%}
+    <section class="aplus-rows" aria-label="{{ section.settings.features_label | escape }}">
+      <div class="aplus-row">
+        <div class="aplus-row__visual aplus-row__visual--dial">
+          <div class="aplus-dial__main">
+            {% render 'aplus-image', product: product, ref: aplus.dial.image, fallback: m4, class: 'aplus-dial__img', alt: dial_title, sizes: '240px', width: 600 %}
+          </div>
+          <div class="aplus-dial__highlights">
+            {%- for label in (1..2) -%}
+              {%- liquid
+                if forloop.first
+                  assign highlight = dial_h1
+                else
+                  assign highlight = dial_h2
+                endif
+              -%}
+              {%- if highlight != blank -%}
+                <div class="aplus-dial__highlight">
+                  <span class="aplus-dial__bubble">
+                    {% render 'aplus-image', product: product, ref: aplus.dial.image, fallback: m4, class: 'aplus-dial__bubble-img', alt: '', sizes: '112px', width: 300 %}
+                  </span>
+                  <span class="aplus-dial__label">· {{ highlight }}</span>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+        <div class="aplus-row__copy">
+          <div class="aplus-row__copy-inner">
+            <h3 class="aplus-row__title">{{ dial_title }}</h3>
+            <p class="aplus-row__text">{{ dial_text }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="aplus-row aplus-row--flip">
+        <div class="aplus-row__copy">
+          <div class="aplus-row__copy-inner aplus-row__copy-inner--end">
+            <h3 class="aplus-row__title">{{ func_title }}</h3>
+            <p class="aplus-row__text">{{ func_text }}</p>
+          </div>
+        </div>
+        <div class="aplus-row__visual">
+          <div class="aplus-callout">
+            <div class="aplus-frame">
+              {% render 'aplus-image', product: product, ref: aplus.functionality.image, fallback: m1, class: 'aplus-frame__img', alt: func_title, sizes: '256px', width: 600 %}
+            </div>
+            {%- if func_callout != blank -%}
+              <div class="aplus-callout__tag" aria-hidden="true">
+                <span class="aplus-callout__dot"></span>
+                <span class="aplus-callout__line"></span>
+                <span class="aplus-callout__label">{{ func_callout }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      <div class="aplus-row">
+        <div class="aplus-row__visual">
+          <div class="aplus-frame">
+            {% render 'aplus-image', product: product, ref: aplus.strap.image, fallback: m2, class: 'aplus-frame__img aplus-frame__img--cover', alt: strap_title, sizes: '256px', width: 600 %}
+          </div>
+        </div>
+        <div class="aplus-row__copy">
+          <div class="aplus-row__copy-inner">
+            <h3 class="aplus-row__title">{{ strap_title }}</h3>
+            <p class="aplus-row__text">{{ strap_text }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="aplus-row aplus-row--flip">
+        <div class="aplus-row__copy">
+          <div class="aplus-row__copy-inner aplus-row__copy-inner--end">
+            <h3 class="aplus-row__title">{{ box_title }}</h3>
+            <p class="aplus-row__text">{{ box_text }}</p>
+          </div>
+        </div>
+        <div class="aplus-row__visual aplus-row__visual--box">
+          <div class="aplus-box">
+            <div class="aplus-box__card">
+              {% render 'logo', class: 'aplus-box__logo', alt: brand %}
+              <div class="aplus-box__brand">
+                <span class="aplus-box__rule"></span>
+                <p class="aplus-box__name">{{ brand }}</p>
+                <p class="aplus-box__sub">{{ 'products.signature_box' | t }}</p>
+              </div>
+            </div>
+            <div class="aplus-box__photo">
+              {%- assign box_alt = 'products.box_alt' | t -%}
+              {% render 'aplus-image', product: product, ref: aplus.box.image, fallback: m1, class: 'aplus-box__img', alt: box_alt, sizes: '176px', width: 400 %}
+            </div>
+          </div>
+          {%- if box_items.size > 0 -%}
+            <div class="aplus-box__list">
+              <p class="aplus-box__list-title">{{ 'products.package_contains' | t }}</p>
+              <ul>
+                {%- for box_item in box_items -%}
+                  {%- assign box_line = box_item | strip -%}
+                  {%- if box_line != blank -%}
+                    <li>· {{ box_line }}</li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if section.settings.show_water -%}
+    <section class="aplus-water" aria-labelledby="WaterTitle-{{ section.id }}">
+      <h2 class="aplus-water__title" id="WaterTitle-{{ section.id }}">{{ 'products.water_title' | t }}</h2>
+      <div class="aplus-water__grid">
+        {%- for tier in (1..4) -%}
+          {%- liquid
+            case tier
+              when 1
+                assign tier_id = '3ATM'
+                assign meters = 30
+                assign tier_text = 'products.water_3atm' | t
+                assign c1 = '#cbd5e1'
+                assign c2 = '#94a3b8'
+                assign c3 = '#334155'
+                assign accent = '#e2e8f0'
+              when 2
+                assign tier_id = '5ATM'
+                assign meters = 50
+                assign tier_text = 'products.water_5atm' | t
+                assign c1 = '#38bdf8'
+                assign c2 = '#0284c7'
+                assign c3 = '#0f172a'
+                assign accent = '#bae6fd'
+              when 3
+                assign tier_id = '10ATM'
+                assign meters = 100
+                assign tier_text = 'products.water_10atm' | t
+                assign c1 = '#22d3ee'
+                assign c2 = '#0e7490'
+                assign c3 = '#082f49'
+                assign accent = '#a5f3fc'
+              else
+                assign tier_id = '20ATM'
+                assign meters = 200
+                assign tier_text = 'products.water_20atm' | t
+                assign c1 = '#1e3a8a'
+                assign c2 = '#172554'
+                assign c3 = '#020617'
+                assign accent = '#93c5fd'
+            endcase
+            assign gradient_id = 'water-' | append: section.id | append: '-' | append: tier
+          -%}
+          <div class="aplus-water__tile{% if water == tier_id %} is-active{% endif %}">
+            <div class="aplus-water__scene" style="background: linear-gradient(to bottom, {{ c1 }}, {{ c2 }}, {{ c3 }});">
+              <svg viewBox="0 0 320 180" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="{{ gradient_id }}" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="{{ accent }}" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0.25"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="240" cy="44" r="36" fill="{{ accent }}" fill-opacity="0.22"/>
+                <path d="M0 112 Q 80 94 160 112 T 320 112 L 320 180 L 0 180 Z" fill="url(#{{ gradient_id }})"/>
+                <path d="M0 132 Q 70 118 150 134 T 320 130 L 320 180 L 0 180 Z" fill="#000000" fill-opacity="0.22"/>
+                <path d="M0 150 Q 90 140 180 152 T 320 148" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+              </svg>
+              <span class="aplus-water__badge">{{ tier_id }}</span>
+            </div>
+            <div class="aplus-water__body">
+              <div class="aplus-water__head">
+                <span class="aplus-water__id">{{ tier_id }}</span>
+                {%- if water == tier_id -%}
+                  <span class="aplus-water__chip">{{ 'products.this_watch' | t }}</span>
+                {%- endif -%}
+              </div>
+              <p class="aplus-water__meters">{{ 'products.water_meters' | t: meters: meters }}</p>
+              <p class="aplus-water__text">{{ tier_text }}</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </section>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Product A+ content",
+  "class": "aplus-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Texts below are defaults. A product's custom.aplus JSON metafield overrides them. Use [title] to insert the product title."
+    },
+    { "type": "checkbox", "id": "show_carousel", "label": "Show highlight carousel", "default": true },
+    { "type": "checkbox", "id": "show_features", "label": "Show feature rows", "default": true },
+    { "type": "checkbox", "id": "show_water", "label": "Show water resistance guide", "default": true },
+    { "type": "text", "id": "carousel_label", "label": "Carousel accessible name", "default": "Product highlights" },
+    { "type": "text", "id": "features_label", "label": "Feature rows accessible name", "default": "Product craftsmanship highlights" },
+    { "type": "header", "content": "Carousel slide 1" },
+    { "type": "text", "id": "slide_1_eyebrow", "label": "Eyebrow", "default": "Precision Craftsmanship" },
+    { "type": "text", "id": "slide_1_title", "label": "Title", "default": "Engineered Quartz Precision" },
+    { "type": "textarea", "id": "slide_1_text", "label": "Text", "default": "The quartz movement inside [title] is calibrated for accurate, reliable timekeeping and inspected to meet Watches By MS craftsmanship standards." },
+    { "type": "header", "content": "Carousel slide 2" },
+    { "type": "text", "id": "slide_2_eyebrow", "label": "Eyebrow", "default": "Ergonomic Profile" },
+    { "type": "text", "id": "slide_2_title", "label": "Title", "default": "Balanced Architecture & Comfort" },
+    { "type": "textarea", "id": "slide_2_text", "label": "Text", "default": "Designed for effortless wear from workdays to evenings out, pairing refined case proportions with a durable, skin-friendly strap fit." },
+    { "type": "header", "content": "Carousel slide 3" },
+    { "type": "text", "id": "slide_3_eyebrow", "label": "Eyebrow", "default": "Fine Detailing" },
+    { "type": "text", "id": "slide_3_title", "label": "Title", "default": "Signature Dial & Hardware" },
+    { "type": "textarea", "id": "slide_3_text", "label": "Text", "default": "Crisp hour markers, durable mineral crystal glass, and a precision tactile crown deliver dependable readability and finishing in every detail." },
+    { "type": "header", "content": "Dial row" },
+    { "type": "text", "id": "dial_title", "label": "Title", "default": "CLASSIC ANALOG DIAL" },
+    { "type": "textarea", "id": "dial_text", "label": "Text", "default": "Featuring a finely balanced analog dial, clean hour markers, and durable mineral crystal glass designed for effortless everyday readability." },
+    { "type": "text", "id": "dial_highlight_1", "label": "Highlight 1", "default": "Mineral Crystal" },
+    { "type": "text", "id": "dial_highlight_2", "label": "Highlight 2", "default": "Precision Hands" },
+    { "type": "header", "content": "Functionality row" },
+    { "type": "text", "id": "functionality_title", "label": "Title", "default": "SEAMLESS FUNCTIONALITY" },
+    { "type": "textarea", "id": "functionality_text", "label": "Text", "default": "Built for smooth everyday usability with an ergonomic tactile crown and comfortable case profile." },
+    { "type": "text", "id": "functionality_callout", "label": "Callout label", "default": "Crown" },
+    { "type": "header", "content": "Strap row" },
+    { "type": "text", "id": "strap_title", "label": "Title", "default": "CRAFTED FOR COMFORT" },
+    { "type": "textarea", "id": "strap_text", "label": "Text", "default": "Finished strap links and hardware balance long-lasting strength with a refined fit across work, travel, and evening occasions." },
+    { "type": "header", "content": "Gift box row" },
+    { "type": "text", "id": "box_title", "label": "Title", "default": "READY-TO-GIFT BOX" },
+    { "type": "textarea", "id": "box_text", "label": "Text", "default": "Presented in a signature Watches By MS box built to impress from the first unboxing. Inside, you'll find your timepiece, user care guide, and 1-year warranty card." },
+    { "type": "textarea", "id": "box_items", "label": "Package contents", "info": "One item per line.", "default": "1 Signature Gift Box\n1 Timepiece\n1 Care Guide\n1 Warranty Card" },
+    { "type": "header", "content": "Water resistance" },
+    {
+      "type": "select",
+      "id": "water_rating",
+      "label": "Default rating",
+      "options": [
+        { "value": "3ATM", "label": "3ATM" },
+        { "value": "5ATM", "label": "5ATM" },
+        { "value": "10ATM", "label": "10ATM" },
+        { "value": "20ATM", "label": "20ATM" }
+      ],
+      "default": "3ATM"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "presets": [
+    {
+      "name": "Product A+ content"
+    }
+  ]
+}
+{% endschema %}

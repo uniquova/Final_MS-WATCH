@@ -1,0 +1,38 @@
+{% doc %}
+  Renders an A+ content image from a product image number or a Files file name, with a fallback image.
+  @param {product} product - The product the A+ content belongs to
+  @param {string} [ref] - Product image number starting at 1, or a file name from Content > Files
+  @param {object} [fallback] - Image or media used when ref is empty or not found
+  @param {string} [class] - CSS class for the image
+  @param {string} [alt] - Alt text
+  @param {string} [sizes] - Sizes attribute
+  @param {number} [width] - Largest image width to request
+  @example
+  {% render 'aplus-image', product: product, ref: '2', fallback: product.featured_media, class: 'aplus-hero__img' %}
+{% enddoc %}
+{%- liquid
+  assign source = fallback
+  assign ref_text = ref | append: '' | strip
+  if ref_text != blank
+    if ref_text contains '.'
+      assign file_image = images[ref_text]
+      if file_image
+        assign source = file_image
+      endif
+    else
+      assign position = ref_text | plus: 0 | minus: 1
+      assign product_images = product.media | where: 'media_type', 'image'
+      if position >= 0 and position < product_images.size
+        assign source = product_images[position]
+      endif
+    endif
+  endif
+  assign max_width = width | default: 1200
+  assign img_sizes = sizes | default: '(min-width: 1024px) 50vw, 100vw'
+  assign css = class | default: 'aplus-img'
+-%}
+{%- if source -%}
+  {{ source | image_url: width: max_width | image_tag: loading: 'lazy', class: css, alt: alt, sizes: img_sizes, widths: '300, 480, 640, 800, 1000, 1200, 1400' }}
+{%- else -%}
+  {{ 'product-2' | placeholder_svg_tag: 'placeholder-svg' }}
+{%- endif -%}

@@ -1,0 +1,61 @@
+{%- assign popular = section.settings.popular | split: ',' -%}
+<dialog class="drawer search-drawer" id="SearchDrawer" aria-label="{{ 'search.label' | t }}">
+  <div class="drawer__panel">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-drawer__form">
+      <div class="search-drawer__field">
+        {% render 'icon', name: 'search', class: 'search-drawer__icon' %}
+        <label for="SearchDrawerInput" class="visually-hidden">{{ 'search.label' | t }}</label>
+        <input
+          id="SearchDrawerInput"
+          class="search-drawer__input"
+          type="search"
+          name="q"
+          placeholder="{{ 'search.placeholder' | t }}"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          data-search-input
+        >
+        <input type="hidden" name="type" value="product">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="button" class="search-drawer__clear" data-search-clear hidden>{{ 'search.clear' | t }}</button>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="{{ 'general.close' | t }}">
+        {% render 'icon', name: 'close' %}
+      </button>
+    </form>
+
+    <div class="drawer__body search-drawer__body">
+      <div class="search-drawer__idle" data-search-idle>
+        {%- if popular.size > 0 -%}
+          <p class="search-drawer__label">{{ 'search.popular' | t }}</p>
+          <div class="search-drawer__chips">
+            {%- for term in popular -%}
+              {%- assign clean_term = term | strip -%}
+              {%- if clean_term != blank -%}
+                <button type="button" class="chip" data-search-term="{{ clean_term | escape }}">{{ clean_term }}</button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="search-drawer__results" data-search-results aria-live="polite" hidden></div>
+    </div>
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Search drawer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "popular",
+      "label": "Popular searches",
+      "info": "Separate terms with commas.",
+      "default": "Black, Silver, Rose Gold, Sports, Gold, Men, Women"
+    }
+  ]
+}
+{% endschema %}

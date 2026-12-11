@@ -23,4 +23,8 @@ A faithful Liquid port of the MS Watches Next.js storefront. Keep to this look; 
 - Product: gallery left, info right; red save badge; dark Add to cart + cream Buy now; three perks in a cream box.
 
 ## Content
-All copy, images, links, menus and FAQs are section/block settings. Menus: `ms-main-menu`, `footer-about`, `footer-policies`, `footer-support`.
+All copy, images, links and FAQs are section/block settings. Header and footer links are blocks; picking a menu in the section settings replaces them.
+Per-product A+ content comes from the `custom.aplus` JSON metafield, falling back to the section's default texts. Ratings only show real `reviews.*` metafields.
+
+## Build
+`assets/ms.css` and `assets/ms.js` are single bundles. Keep one file each; edit in place.

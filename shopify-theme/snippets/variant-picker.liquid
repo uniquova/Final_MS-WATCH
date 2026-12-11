@@ -1,0 +1,47 @@
+{% doc %}
+  Variant buttons with pre-formatted price data for the product form script.
+  @param {product} product - The product
+  @param {object} current - The selected variant
+  @param {string} [layout] - list or grid
+  @example
+  {% render 'variant-picker', product: product, current: product.selected_or_first_available_variant %}
+{% enddoc %}
+{%- unless product.has_only_default_variant -%}
+  <div class="variants variants--{{ layout | default: 'list' }}">
+    <p class="variants__label">{{ product.options | join: ' / ' }}: <span data-variant-label>{{ current.title }}</span></p>
+    <div class="variants__list">
+      {%- for variant in product.variants -%}
+        {%- liquid
+          assign v_compare = variant.compare_at_price | default: 0
+          assign v_compare_money = ''
+          assign v_save_text = ''
+          assign v_badge = ''
+          if v_compare > variant.price
+            assign v_save = v_compare | minus: variant.price
+            assign v_pct = v_save | times: 100.0 | divided_by: v_compare | round
+            assign v_save_money = v_save | money
+            assign v_compare_money = v_compare | money
+            assign v_save_text = 'products.you_save' | t: amount: v_save_money
+            assign v_badge = 'products.save_badge' | t: amount: v_save_money, percent: v_pct
+          endif
+        -%}
+        <button
+          type="button"
+          class="variant-btn{% unless variant.available %} is-soldout{% endunless %}"
+          aria-pressed="{% if variant.id == current.id %}true{% else %}false{% endif %}"
+          data-variant-id="{{ variant.id }}"
+          data-available="{{ variant.available }}"
+          data-price="{{ variant.price | money | escape }}"
+          data-compare="{{ v_compare_money | escape }}"
+          data-save="{{ v_save_text | escape }}"
+          data-badge="{{ v_badge | escape }}"
+          data-sku="{{ variant.sku | escape }}"
+          data-media="{{ variant.featured_media.id }}"
+          data-title="{{ variant.title | escape }}"
+        >
+          {{- variant.title -}}
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endunless -%}

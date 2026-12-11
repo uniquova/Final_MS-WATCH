@@ -1,53 +1,326 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "MS Watches",
-    "theme_version": "1.0.0",
-    "theme_author": "MS Watches",
+    "theme_name": "Watches By MS",
+    "theme_version": "2.0.0",
+    "theme_author": "Watches By MS",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
-    "theme_support_url": "https://support.shopify.com/"
+    "theme_support_url": "https://help.shopify.com/"
   },
   {
     "name": "Logo and brand",
     "settings": [
-      { "type": "image_picker", "id": "logo", "label": "Logo" },
-      { "type": "text", "id": "logo_text", "label": "Brand name next to logo", "default": "MS WATCHES" },
-      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Leave empty to use the MS logo bundled with the theme."
+      },
+      {
+        "type": "range",
+        "id": "logo_height",
+        "label": "Logo height on desktop",
+        "min": 24,
+        "max": 64,
+        "step": 2,
+        "unit": "px",
+        "default": 36
+      },
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name next to the logo",
+        "default": "Watches By MS"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Leave empty to use the bundled MS logo."
+      }
+    ]
+  },
+  {
+    "name": "Store details",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Used in the footer, product support tab, FAQ and contact pages."
+      },
+      {
+        "type": "text",
+        "id": "legal_name",
+        "label": "Legal name",
+        "default": "MahaShakti Watch Company"
+      },
+      {
+        "type": "text",
+        "id": "store_address",
+        "label": "Store address",
+        "default": "MahaShakti Watch Company, Madar Gate, Ajmer, Rajasthan 305001"
+      },
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Support email",
+        "default": "support@mswatches.in"
+      },
+      {
+        "type": "text",
+        "id": "phone_display",
+        "label": "Phone / WhatsApp as shown",
+        "default": "+91 98298 98534"
+      },
+      {
+        "type": "text",
+        "id": "support_hours",
+        "label": "Support hours",
+        "default": "Monday to Saturday: 11:00 AM – 8:00 PM"
+      }
     ]
   },
   {
     "name": "Colors",
     "settings": [
-      { "type": "color", "id": "color_dark", "label": "Brand dark", "default": "#232325" },
-      { "type": "color", "id": "color_cream", "label": "Brand cream", "default": "#f5efe6" },
-      { "type": "color", "id": "color_cream_soft", "label": "Soft cream background", "default": "#faf7f2" },
-      { "type": "color", "id": "color_border", "label": "Borders", "default": "#e6dccb" },
-      { "type": "color", "id": "color_muted", "label": "Muted text", "default": "#55555a" }
+      {
+        "type": "color",
+        "id": "color_dark",
+        "label": "Brand dark",
+        "default": "#232325"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Brand cream",
+        "default": "#f5efe6"
+      },
+      {
+        "type": "color",
+        "id": "color_cream_soft",
+        "label": "Soft cream background",
+        "default": "#faf7f2"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Borders",
+        "default": "#e6dccb"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted text",
+        "default": "#55555a"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale badge",
+        "default": "#dc2626"
+      }
     ]
   },
   {
     "name": "Typography",
     "settings": [
-      { "type": "font_picker", "id": "type_body_font", "label": "Font", "default": "barlow_n5" }
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Font",
+        "default": "barlow_n5"
+      }
     ]
   },
   {
-    "name": "WhatsApp chat",
+    "name": "Product cards",
     "settings": [
-      { "type": "checkbox", "id": "whatsapp_enabled", "label": "Show WhatsApp chat button", "default": true },
-      { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number", "info": "Country code and number, digits only", "default": "918100323453" },
-      { "type": "text", "id": "whatsapp_title", "label": "Panel title", "default": "WhatsApp Support" },
-      { "type": "text", "id": "whatsapp_greeting", "label": "Greeting", "default": "Hello there 👋" },
-      { "type": "text", "id": "whatsapp_text", "label": "Greeting text", "default": "How can we help you with your watch today?" },
-      { "type": "text", "id": "whatsapp_button", "label": "Button label", "default": "Start Chat on WhatsApp" },
-      { "type": "text", "id": "whatsapp_message", "label": "Pre-filled message", "default": "Need some assistance with MS Watches." }
+      {
+        "type": "checkbox",
+        "id": "card_hover_image",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_quick_add",
+        "label": "Show add to cart button",
+        "default": true
+      }
     ]
   },
   {
     "name": "Cart",
     "settings": [
-      { "type": "checkbox", "id": "cart_drawer", "label": "Open cart drawer after adding a product", "default": true },
-      { "type": "text", "id": "cart_note", "label": "Note under subtotal", "default": "Shipping, taxes and discount codes calculated at checkout." }
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "After adding a product",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Open the cart drawer"
+          },
+          {
+            "value": "page",
+            "label": "Go to the cart page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_confetti",
+        "label": "Confetti when adding to cart or unlocking a reward",
+        "default": true
+      },
+      {
+        "type": "collection",
+        "id": "cart_empty_collection",
+        "label": "Bestsellers shown in an empty cart",
+        "info": "Leave empty to use the best-sellers collection, or all products."
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_recommendations",
+        "label": "Show \"Explore more watches\" in the cart drawer",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Rewards bar"
+      },
+      {
+        "type": "checkbox",
+        "id": "rewards_enabled",
+        "label": "Show rewards bar",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping from",
+        "info": "In store currency. Set a matching free shipping rate in Settings > Shipping and delivery.",
+        "default": 999
+      },
+      {
+        "type": "number",
+        "id": "free_gift_threshold",
+        "label": "Free gift from",
+        "info": "In store currency.",
+        "default": 1599
+      },
+      {
+        "type": "text",
+        "id": "rewards_title",
+        "label": "Banner heading",
+        "default": "Shop for ₹1,599 & Get a Free Gift"
+      },
+      {
+        "type": "text",
+        "id": "rewards_subtitle",
+        "label": "Banner text",
+        "default": "Free Shipping on ₹999+ · Applicable on all Watches By MS"
+      },
+      {
+        "type": "text",
+        "id": "rewards_gift_message",
+        "label": "Message when the gift is unlocked",
+        "default": "Free Watch Gift Box included with your order!"
+      },
+      {
+        "type": "header",
+        "content": "Coupon"
+      },
+      {
+        "type": "text",
+        "id": "coupon_code",
+        "label": "Highlighted discount code",
+        "info": "Create this code in Discounts. Leave empty to hide the shortcut.",
+        "default": "WELCOME10"
+      },
+      {
+        "type": "text",
+        "id": "coupon_label",
+        "label": "Code description",
+        "default": "for 10% OFF"
+      },
+      {
+        "type": "text",
+        "id": "coupon_button",
+        "label": "Shortcut button",
+        "default": "Apply 10%"
+      }
+    ]
+  },
+  {
+    "name": "Delivery check",
+    "settings": [
+      {
+        "type": "number",
+        "id": "delivery_days",
+        "label": "Estimated delivery days",
+        "default": 5
+      },
+      {
+        "type": "text",
+        "id": "delivery_cod_text",
+        "label": "Payment note",
+        "default": "COD available"
+      },
+      {
+        "type": "text",
+        "id": "delivery_ship_text",
+        "label": "Dispatch note",
+        "default": "Ships within 24–48 hrs"
+      }
+    ]
+  },
+  {
+    "name": "WhatsApp chat",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "whatsapp_enabled",
+        "label": "Show WhatsApp chat button",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp number",
+        "info": "Country code and number, digits only.",
+        "default": "919829898534"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_title",
+        "label": "Panel title",
+        "default": "WhatsApp Support"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_greeting",
+        "label": "Greeting",
+        "default": "Hello there 👋"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_text",
+        "label": "Greeting text",
+        "default": "How can we help you with your watch today?"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_button",
+        "label": "Button label",
+        "default": "Start Chat on WhatsApp"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_message",
+        "label": "Pre-filled message",
+        "default": "Need some assistance with MS Watches."
+      }
     ]
   }
 ]

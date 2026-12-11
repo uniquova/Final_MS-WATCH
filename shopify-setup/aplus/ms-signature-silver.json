@@ -1,0 +1,65 @@
+{
+  "slides": [
+    {
+      "image": "2",
+      "eyebrow": "Precision Craftsmanship",
+      "title": "Engineered Quartz Precision",
+      "description": "Each MS Signature Silver timepiece pairs architectural 316L stainless steel tolerances with a reliable Japanese quartz heart tested for steady everyday performance."
+    },
+    {
+      "image": "3",
+      "eyebrow": "Textured Symmetry",
+      "title": "Waffle-Grid Dial & 8-Screw Bezel",
+      "description": "A crisp white geometric waffle dial reflects subtle depth behind applied metallic indices, framed by an octagonal bezel with eight precision-set screws."
+    },
+    {
+      "image": "4",
+      "eyebrow": "Tapered Comfort",
+      "title": "Brushed 316L Steel Bracelet",
+      "description": "Individually articulated stainless steel links with satin brushing and bevelled edges wrap smoothly around the wrist, secured by a butterfly deployment clasp."
+    }
+  ],
+  "specs": [
+    {
+      "label": "Case Details",
+      "value": "Brushed 316L stainless steel octagonal case · 8 exposed bezel screws · Hexagonal steel crown"
+    },
+    {
+      "label": "Strap Details",
+      "value": "Integrated brushed & polished stainless steel link bracelet · Butterfly deployment clasp"
+    },
+    {
+      "label": "Dial Details",
+      "value": "Crisp white waffle-textured dial · Applied silver baton hour markers · Mineral crystal glass"
+    },
+    {
+      "label": "Movement",
+      "value": "Precision Japanese quartz analog 3-hand movement · Engineered for consistent accuracy"
+    },
+    {
+      "label": "Other Details",
+      "value": "5ATM water resistance · 1 Year MS Watches manufacturing warranty · Includes gift box & link tool guide"
+    }
+  ],
+  "dial": {
+    "title": "WAFFLE TEXTURED DIAL",
+    "description": "A crisp white geometric waffle dial catches natural light at every angle, paired with faceted baton indices and clean framing for unmistakable boardroom presence.",
+    "image": "3",
+    "highlights": [
+      "Waffle-Grid Dial",
+      "8-Screw Steel Bezel"
+    ]
+  },
+  "functionality": {
+    "title": "SEAMLESS FUNCTIONALITY",
+    "description": "Built around a tactile hexagonal crown and solid stainless steel architecture that transitions effortlessly from formal tailoring to smart-casual wear.",
+    "image": "1",
+    "callout": "Crown"
+  },
+  "strap": {
+    "title": "SOLID 316L STEEL BRACELET",
+    "description": "Articulated brushed steel links taper smoothly from the octagonal lugs, offering enduring luster, balanced wrist weight, and a secure clasp.",
+    "image": "4"
+  },
+  "water_rating": "5ATM"
+}

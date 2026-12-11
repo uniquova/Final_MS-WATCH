@@ -1,0 +1,97 @@
+<div class="account-shell account-shell--wide">
+  <div class="account-top">
+    <div>
+      <h1 class="account-top__title">{{ 'customer.account.title' | t }}</h1>
+      <p class="account-top__name">{{ customer.name }}</p>
+    </div>
+    <a class="btn btn--outline btn--sm" href="{{ routes.account_logout_url }}">{{ 'customer.account.logout' | t }}</a>
+  </div>
+
+  <div class="account-grid">
+    <section class="account-card account-card--left" aria-labelledby="OrdersTitle">
+      <h2 class="account-card__subtitle" id="OrdersTitle">{{ 'customer.account.orders' | t }}</h2>
+      {%- paginate customer.orders by 20 -%}
+        {%- if customer.orders.size > 0 -%}
+          <div class="account-table-wrap">
+            <table class="account-table">
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'customer.account.order' | t }}</th>
+                  <th scope="col">{{ 'customer.account.date' | t }}</th>
+                  <th scope="col">{{ 'customer.account.payment_status' | t }}</th>
+                  <th scope="col">{{ 'customer.account.fulfillment_status' | t }}</th>
+                  <th scope="col">{{ 'customer.account.total' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr>
+                    <td><a href="{{ order.customer_url }}" aria-label="{{ 'customer.account.order_link' | t: name: order.name }}">{{ order.name }}</a></td>
+                    <td>{{ order.created_at | time_tag: format: 'date' }}</td>
+                    <td>{{ order.financial_status_label }}</td>
+                    <td>{{ order.fulfillment_status_label }}</td>
+                    <td>{{ order.total_price | money_with_currency }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        {%- else -%}
+          <p class="account-card__text">{{ 'customer.account.no_orders' | t }}</p>
+        {%- endif -%}
+        {%- if paginate.pages > 1 -%}
+          {% render 'pagination', paginate: paginate %}
+        {%- endif -%}
+      {%- endpaginate -%}
+    </section>
+
+    <aside class="account-card account-card--left" aria-labelledby="DetailsTitle">
+      <h2 class="account-card__subtitle" id="DetailsTitle">{{ 'customer.account.details' | t }}</h2>
+      <div class="account-address">
+        {%- if customer.default_address -%}
+          {{ customer.default_address | format_address }}
+        {%- else -%}
+          <p>{{ customer.email }}</p>
+        {%- endif -%}
+      </div>
+      <a class="account-form__link account-form__link--start" href="{{ routes.account_addresses_url }}">{{ 'customer.account.view_addresses' | t: count: customer.addresses_count }}</a>
+    </aside>
+  </div>
+
+  <div class="account-links">
+    <a class="account-link" href="{{ section.settings.tracking_url | default: routes.root_url }}">
+      {% render 'icon', name: 'package-search' %}
+      <span class="account-link__title">{{ 'customer.account.track' | t }}</span>
+      <span class="account-link__text">{{ 'customer.account.track_text' | t }}</span>
+    </a>
+    <a class="account-link" href="{{ section.settings.warranty_url | default: routes.root_url }}">
+      {% render 'icon', name: 'shield' %}
+      <span class="account-link__title">{{ 'customer.account.warranty' | t }}</span>
+      <span class="account-link__text">{{ 'customer.account.warranty_text' | t }}</span>
+    </a>
+    <a class="account-link" href="{{ routes.cart_url }}">
+      {% render 'icon', name: 'bag' %}
+      <span class="account-link__title">{{ 'customer.account.cart' | t }}</span>
+      <span class="account-link__text">{{ 'customer.account.cart_text' | t }}</span>
+    </a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer account",
+  "class": "account-section",
+  "settings": [
+    {
+      "type": "url",
+      "id": "tracking_url",
+      "label": "Order tracking page"
+    },
+    {
+      "type": "url",
+      "id": "warranty_url",
+      "label": "Warranty registration page"
+    }
+  ]
+}
+{% endschema %}

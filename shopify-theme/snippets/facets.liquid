@@ -1,0 +1,237 @@
+{% doc %}
+  Toolbar with filters, sort options and active filter chips for collection and search results.
+  @param {object} results - The collection or search object
+  @param {string} action - URL the sort and price forms submit to
+  @param {string} clear_url - URL that removes every filter
+  @param {number} count - Number of products in the results
+  @param {string} id - Unique id for the filter panel
+  @param {string} [terms] - Search terms, kept when sorting search results
+  @example
+  {% render 'facets', results: collection, action: collection.url, clear_url: collection.url, count: collection.products_count, id: section.id %}
+{% enddoc %}
+{%- liquid
+  assign active_count = 0
+  for filter in results.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+  endfor
+
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign allowed_sorts = 'manual,relevance,best-selling,price-ascending,price-descending,title-ascending,title-descending' | split: ','
+  assign current_sort_key = 'collections.sort_options.' | append: sort_by | replace: '-', '_'
+  assign current_sort_label = current_sort_key | t
+  if allowed_sorts contains sort_by
+  else
+    assign current_sort_label = sort_by
+    for option in results.sort_options
+      if option.value == sort_by
+        assign current_sort_label = option.name
+      endif
+    endfor
+  endif
+  assign panel_id = 'FacetsPanel-' | append: id
+-%}
+{%- capture search_inputs -%}
+  {%- if terms != blank -%}
+    <input type="hidden" name="q" value="{{ terms | escape }}">
+    <input type="hidden" name="type" value="product">
+    <input type="hidden" name="options[prefix]" value="last">
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture list_inputs -%}
+  {%- for filter in results.filters -%}
+    {%- unless filter.type == 'price_range' -%}
+      {%- for value in filter.active_values -%}
+        <input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">
+      {%- endfor -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture price_inputs -%}
+  {%- for filter in results.filters -%}
+    {%- if filter.type == 'price_range' -%}
+      {%- if filter.min_value.value != nil -%}
+        <input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | divided_by: 100.0 }}">
+      {%- endif -%}
+      {%- if filter.max_value.value != nil -%}
+        <input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | divided_by: 100.0 }}">
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="facets" data-facets>
+  <div class="facets__bar">
+    <div class="facets__left">
+      {%- if results.filters.size > 0 -%}
+        <button
+          type="button"
+          class="facets__toggle{% if active_count > 0 %} is-active{% endif %}"
+          aria-expanded="false"
+          aria-controls="{{ panel_id }}"
+          data-facets-toggle
+        >
+          {% render 'icon', name: 'sliders', class: 'icon--xs' %}
+          <span>{{ 'collections.filters' | t }}</span>
+          {%- if active_count > 0 -%}
+            <span class="facets__badge">{{ active_count }}</span>
+          {%- endif -%}
+        </button>
+      {%- endif -%}
+      <span class="facets__count">{{ 'collections.count' | t: count: count }}</span>
+    </div>
+
+    {%- if results.sort_options.size > 0 -%}
+      <details class="sort" data-dismissable>
+        <summary class="sort__btn">
+          {% render 'icon', name: 'sort', class: 'icon--xs sort__icon' %}
+          <span class="sort__prefix">{{ 'collections.sort_by' | t }}</span>
+          <span class="sort__current">{{ current_sort_label }}</span>
+          {% render 'icon', name: 'chevron-down', class: 'icon--xs sort__chev' %}
+        </summary>
+        <div class="sort__layer" data-sort-layer>
+          <form class="sort__panel" action="{{ action }}" method="get" aria-label="{{ 'collections.sort_label' | t }}">
+            <div class="sort__head">
+              <span>{{ 'collections.sort_heading' | t }}</span>
+              <button type="button" class="sort__close" data-details-close aria-label="{{ 'collections.close_sort' | t }}">
+                {% render 'icon', name: 'close', class: 'icon--sm' %}
+              </button>
+            </div>
+            {{ search_inputs }}
+            {{ list_inputs }}
+            {{ price_inputs }}
+            <div class="sort__options">
+              {%- for option in results.sort_options -%}
+                {%- if allowed_sorts contains option.value -%}
+                  {%- assign option_key = 'collections.sort_options.' | append: option.value | replace: '-', '_' -%}
+                  <button type="submit" name="sort_by" value="{{ option.value }}" class="sort__option" aria-pressed="{% if option.value == sort_by %}true{% else %}false{% endif %}">
+                    <span>{{ option_key | t }}</span>
+                    {%- if option.value == sort_by -%}
+                      {% render 'icon', name: 'check', class: 'icon--xs' %}
+                    {%- endif -%}
+                  </button>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </form>
+        </div>
+      </details>
+    {%- endif -%}
+  </div>
+
+  {%- if active_count > 0 -%}
+    <div class="facets__chips">
+      {%- for filter in results.filters -%}
+        {%- if filter.type == 'price_range' -%}
+          {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+            {%- liquid
+              assign chip_min = filter.min_value.value | default: 0 | money_without_trailing_zeros
+              if filter.max_value.value != nil
+                assign chip_max = filter.max_value.value | money_without_trailing_zeros
+              else
+                assign chip_max = 'collections.any' | t
+              endif
+              assign chip_label = chip_min | append: ' – ' | append: chip_max
+            -%}
+            <a class="facets__chip" href="{{ filter.url_to_remove }}" aria-label="{{ 'collections.remove_filter' | t: label: chip_label }}">
+              {{ chip_label }}
+              {% render 'icon', name: 'close', class: 'facets__chip-x' %}
+            </a>
+          {%- endif -%}
+        {%- else -%}
+          {%- for value in filter.active_values -%}
+            <a class="facets__chip" href="{{ value.url_to_remove }}" aria-label="{{ 'collections.remove_filter' | t: label: value.label }}">
+              {{ value.label }}
+              {% render 'icon', name: 'close', class: 'facets__chip-x' %}
+            </a>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <a class="facets__clear" href="{{ clear_url }}">{{ 'collections.clear_all' | t }}</a>
+    </div>
+  {%- endif -%}
+
+  {%- if results.filters.size > 0 -%}
+    <div class="facets__panel" id="{{ panel_id }}" hidden>
+      {%- for filter in results.filters -%}
+        <div class="facets__group">
+          <p class="facets__label">
+            {%- if filter.type == 'price_range' -%}
+              {{ 'collections.price_range' | t: symbol: cart.currency.symbol }}
+            {%- else -%}
+              {{ filter.label }}
+            {%- endif -%}
+          </p>
+          {%- case filter.type -%}
+            {%- when 'price_range' -%}
+              {%- liquid
+                assign range_max = filter.range_max | divided_by: 100.0 | ceil
+                assign min_display = ''
+                assign max_display = ''
+                if filter.min_value.value != nil
+                  assign min_display = filter.min_value.value | divided_by: 100.0
+                endif
+                if filter.max_value.value != nil
+                  assign max_display = filter.max_value.value | divided_by: 100.0
+                endif
+              -%}
+              <form class="facets__price" action="{{ action }}" method="get" data-price-form>
+                {{ search_inputs }}
+                {{ list_inputs }}
+                {%- if results.sort_by != blank -%}
+                  <input type="hidden" name="sort_by" value="{{ results.sort_by }}">
+                {%- endif -%}
+                <label class="visually-hidden" for="{{ panel_id }}-min">{{ 'collections.price_from' | t }}</label>
+                <input
+                  class="facets__input"
+                  id="{{ panel_id }}-min"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="{{ range_max }}"
+                  step="any"
+                  name="{{ filter.min_value.param_name }}"
+                  value="{{ min_display }}"
+                  placeholder="{{ 'collections.price_from' | t }} {{ cart.currency.symbol }}"
+                >
+                <span class="facets__dash" aria-hidden="true">–</span>
+                <label class="visually-hidden" for="{{ panel_id }}-max">{{ 'collections.price_to' | t }}</label>
+                <input
+                  class="facets__input"
+                  id="{{ panel_id }}-max"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="{{ range_max }}"
+                  step="any"
+                  name="{{ filter.max_value.param_name }}"
+                  value="{{ max_display }}"
+                  placeholder="{{ 'collections.price_to' | t }} {{ cart.currency.symbol }}"
+                >
+                <button type="submit" class="facets__go">{{ 'collections.go' | t }}</button>
+              </form>
+            {%- else -%}
+              <div class="facets__values">
+                {%- for value in filter.values -%}
+                  {%- if value.active -%}
+                    <a class="facet-pill is-active" href="{{ value.url_to_remove }}" aria-current="true">
+                      {% render 'icon', name: 'check', class: 'icon--xs' %}
+                      {{ value.label }}
+                    </a>
+                  {%- elsif value.count == 0 -%}
+                    <span class="facet-pill is-disabled" aria-disabled="true">{{ value.label }}</span>
+                  {%- else -%}
+                    <a class="facet-pill" href="{{ value.url_to_add }}">{{ value.label }}</a>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>

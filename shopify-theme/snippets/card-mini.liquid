@@ -1,0 +1,45 @@
+{% doc %}
+  Compact product card used in the cart drawer rows.
+  @param {product} product - The product to show
+  @param {string} [size] - md for bestsellers, sm for recommendations
+  @example
+  {% render 'card-mini', product: product, size: 'sm' %}
+{% enddoc %}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign compare = variant.compare_at_price | default: 0
+  assign mini_size = size | default: 'md'
+  assign image_width = 320
+  if mini_size == 'sm'
+    assign image_width = 256
+  endif
+-%}
+<div class="mini mini--{{ mini_size }}">
+  <div>
+    <a href="{{ product.url }}" class="mini__media" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_media -%}
+        {{ product.featured_media.preview_image | image_url: width: image_width, height: image_width, crop: 'center' | image_tag: loading: 'lazy', alt: product.title, class: 'mini__img' }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'mini__img placeholder-svg' }}
+      {%- endif -%}
+    </a>
+    <a href="{{ product.url }}" class="mini__title">{{ product.title }}</a>
+    <p class="mini__price">
+      <span>{{ variant.price | money }}</span>
+      {%- if compare > variant.price -%}
+        <s>{{ compare | money }}</s>
+      {%- endif -%}
+    </p>
+  </div>
+  {%- if product.available == false -%}
+    <button type="button" class="mini__btn" disabled>{{ 'products.sold_out' | t }}</button>
+  {%- elsif product.variants.size > 1 -%}
+    <button type="button" class="mini__btn" data-quick-buy="{{ product.url }}">{{ 'products.select' | t }}</button>
+  {%- else -%}
+    {%- form 'product', product, class: 'mini__form', data-product-form: '' -%}
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" name="add" class="mini__btn" data-add-button><span data-label>{{ 'products.quick_add' | t }}</span></button>
+    {%- endform -%}
+  {%- endif -%}
+</div>

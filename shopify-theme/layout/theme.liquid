@@ -4,64 +4,105 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_dark }}">
     <link rel="canonical" href="{{ canonical_url }}">
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
       <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- else -%}
+      <link rel="icon" type="image/png" href="{{ 'ms-logo.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'ms-logo.png' | asset_url }}">
     {%- endif -%}
-    <title>{{ page_title }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: number: current_page }}{% endif %}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
-    {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.page' | t: number: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} | {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description != blank -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
     {% render 'meta-tags' %}
     {%- liquid
       assign body_font = settings.type_body_font
-      assign body_font_bold = body_font | font_modify: 'weight', 'bold'
-      assign body_font_extra = body_font | font_modify: 'weight', '800'
+      assign body_font_600 = body_font | font_modify: 'weight', '600'
+      assign body_font_700 = body_font | font_modify: 'weight', '700'
+      assign body_font_800 = body_font | font_modify: 'weight', '800'
     -%}
-    <style>
+    {% style %}
       {{ body_font | font_face: font_display: 'swap' }}
-      {{ body_font_bold | font_face: font_display: 'swap' }}
-      {{ body_font_extra | font_face: font_display: 'swap' }}
+      {%- if body_font_600 %}{{ body_font_600 | font_face: font_display: 'swap' }}{% endif -%}
+      {%- if body_font_700 %}{{ body_font_700 | font_face: font_display: 'swap' }}{% endif -%}
+      {%- if body_font_800 %}{{ body_font_800 | font_face: font_display: 'swap' }}{% endif %}
       :root {
-        --brand-dark: {{ settings.color_dark }};
-        --brand-cream: {{ settings.color_cream }};
-        --brand-cream-soft: {{ settings.color_cream_soft }};
-        --brand-cream-border: {{ settings.color_border }};
-        --brand-white: #ffffff;
-        --muted: {{ settings.color_muted }};
+        --c-dark: {{ settings.color_dark }};
+        --c-cream: {{ settings.color_cream }};
+        --c-cream-soft: {{ settings.color_cream_soft }};
+        --c-border: {{ settings.color_border }};
+        --c-muted: {{ settings.color_muted }};
+        --c-sale: {{ settings.color_sale }};
         --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
         --font-body-weight: {{ body_font.weight }};
+        --logo-h: {{ settings.logo_height }}px;
       }
-    </style>
+    {% endstyle %}
     {{ 'ms.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'ms.js' | asset_url }}" defer></script>
     {{ content_for_header }}
   </head>
-  <body>
-    <a class="skip-link" href="#main">{{ 'general.skip' | t }}</a>
+  <body class="template-{{ template.name }}">
+    <a class="skip-link" href="#MainContent">{{ 'general.skip_to_content' | t }}</a>
     {% sections 'header-group' %}
-    <main id="main" tabindex="-1">
+    <main id="MainContent" class="main" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
     {% sections 'footer-group' %}
     {% section 'cart-drawer' %}
-    {% render 'search-drawer' %}
+    {% section 'search-drawer' %}
+    <dialog class="modal" id="QuickBuy" aria-label="{{ 'products.choose_option' | t }}" data-quick-buy-dialog>
+      <div class="modal__panel" data-quick-buy-body></div>
+    </dialog>
     {% render 'whatsapp-widget' %}
+    {%- liquid
+      assign free_shipping = settings.free_shipping_threshold | default: 0 | times: 100
+      assign free_gift = settings.free_gift_threshold | default: 0 | times: 100
+    -%}
     <script>
       window.msTheme = {
         routes: {
-          cart_add_url: {{ routes.cart_add_url | json }},
-          cart_change_url: {{ routes.cart_change_url | json }},
-          cart_url: {{ routes.cart_url | json }},
-          root_url: {{ routes.root_url | json }},
-          predictive_search_url: {{ routes.predictive_search_url | json }}
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }},
+          cartUpdate: {{ routes.cart_update_url | json }},
+          search: {{ routes.search_url | json }},
+          predictiveSearch: {{ routes.predictive_search_url | json }},
+          recommendations: {{ routes.product_recommendations_url | json }}
         },
-        openDrawer: {{ settings.cart_drawer | json }},
+        cartType: {{ settings.cart_type | json }},
+        confetti: {{ settings.cart_confetti | json }},
+        thresholds: [{{ free_shipping }}, {{ free_gift }}],
+        delivery: {
+          days: {{ settings.delivery_days | default: 5 | json }},
+          note: {{ settings.delivery_cod_text | json }},
+          ship: {{ settings.delivery_ship_text | json }}
+        },
         strings: {
           adding: {{ 'products.adding' | t | json }},
           added: {{ 'products.added' | t | json }},
-          addToCart: {{ 'products.add_to_cart' | t | json }},
-          soldOut: {{ 'products.sold_out' | t | json }}
+          soldOut: {{ 'products.sold_out' | t | json }},
+          unavailable: {{ 'products.unavailable' | t | json }},
+          processing: {{ 'products.processing' | t | json }},
+          error: {{ 'general.error' | t | json }},
+          couponInvalid: {{ 'cart.coupon_invalid' | t | json }},
+          noteSaved: {{ 'cart.note_saved' | t | json }},
+          pincodeInvalid: {{ 'delivery.invalid' | t | json }},
+          deliveryResult: {{ 'delivery.result' | t: date: '[date]', note: '[note]' | json }},
+          deliveringTo: {{ 'delivery.delivering_to' | t: pincode: '[pincode]', note: '[note]' | json }},
+          orderError: {{ 'tracking.order_error' | t | json }},
+          awbError: {{ 'tracking.awb_error' | t | json }}
         }
       };
     </script>

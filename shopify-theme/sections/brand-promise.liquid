@@ -1,0 +1,86 @@
+<div class="page-width page-width--wide">
+  <section class="promise" aria-labelledby="PromiseTitle-{{ section.id }}">
+    <div class="promise__glow" aria-hidden="true"></div>
+    <div class="promise__head">
+      <h2 class="promise__title" id="PromiseTitle-{{ section.id }}">{{ section.settings.heading }}</h2>
+      <span class="promise__rule" aria-hidden="true"></span>
+    </div>
+    <div class="promise__grid">
+      {%- for block in section.blocks -%}
+        <div class="promise__item" {{ block.shopify_attributes }}>
+          <span class="promise__frame">
+            <span class="promise__icon">{% render 'icon', name: block.settings.icon %}</span>
+          </span>
+          <div>
+            <p class="promise__item-title">{{ block.settings.title }}</p>
+            {%- if block.settings.text != blank -%}
+              <p class="promise__item-text">{{ block.settings.text }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Brand promise",
+  "class": "promise-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The MS Watches Promise"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Promise",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "clock", "label": "Clock" },
+            { "value": "users", "label": "People" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "refresh", "label": "Exchange" },
+            { "value": "headphones", "label": "Support" },
+            { "value": "check-circle", "label": "Check" }
+          ],
+          "default": "clock"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Promise"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Brand promise",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "clock", "title": "25+ Years of Legacy", "text": "Crafting watches for over 25 years" } },
+        { "type": "item", "settings": { "icon": "users", "title": "3 Lakh+ Happy Customers", "text": "Trusted in homes across India" } },
+        { "type": "item", "settings": { "icon": "shield", "title": "1-Year Warranty", "text": "Register online in minutes" } },
+        { "type": "item", "settings": { "icon": "truck", "title": "Free Shipping", "text": "Delivered in 3–7 days" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

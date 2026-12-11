@@ -1,1 +1,15 @@
-{ "sections": { "main": { "type": "main-list-collections", "settings": { "heading": "Collections" } } }, "order": ["main"] }
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "settings": {
+        "title": "Watch Collections",
+        "text": "Explore our curated MS Watches collection for every occasion.",
+        "sort": "alphabetical"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

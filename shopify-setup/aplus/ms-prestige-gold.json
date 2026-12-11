@@ -1,0 +1,65 @@
+{
+  "slides": [
+    {
+      "image": "2",
+      "eyebrow": "Precision Craftsmanship",
+      "title": "Engineered Quartz Precision",
+      "description": "Inside its fluid sculpted silhouette, the MS Prestige Gold houses a refined Japanese quartz calendar movement built for effortless elegance every day."
+    },
+    {
+      "image": "3",
+      "eyebrow": "Luminous Finish",
+      "title": "Sunburst Gold Dial & Date Window",
+      "description": "Radial champagne-gold brushing catches ambient light beneath the organic contoured bezel, complete with a clean date display at the 4–5 o’clock mark."
+    },
+    {
+      "image": "4",
+      "eyebrow": "Jewelry-Grade Fit",
+      "title": "Sculpted Wave Link Bracelet",
+      "description": "Signature chevron links flow seamlessly from case to clasp, wrapping the wrist in warm gold radiance with comfortable everyday balance."
+    }
+  ],
+  "specs": [
+    {
+      "label": "Case Details",
+      "value": "Sculpted organic wave-contoured gold case · High-polish finish · Fluted gold crown"
+    },
+    {
+      "label": "Strap Details",
+      "value": "Contoured chevron gold-tone link bracelet · Integrated seamless case fit"
+    },
+    {
+      "label": "Dial Details",
+      "value": "Sunburst champagne-gold dial · Faceted gold indices · Integrated date window at 4–5 o’clock"
+    },
+    {
+      "label": "Movement",
+      "value": "Precision Japanese quartz analog movement with quick-set date calendar"
+    },
+    {
+      "label": "Other Details",
+      "value": "3ATM splash resistance · 1 Year MS Watches manufacturing warranty · Includes gift box & care card"
+    }
+  ],
+  "dial": {
+    "title": "SUNBURST CHAMPAGNE DIAL",
+    "description": "Radiant gold brushing shimmers beneath the contoured bezel, paired with an unobtrusive date aperture and polished markers for jewelry-grade sophistication.",
+    "image": "3",
+    "highlights": [
+      "Sunburst Gold Dial",
+      "Date Window"
+    ]
+  },
+  "functionality": {
+    "title": "SEAMLESS FUNCTIONALITY",
+    "description": "Precision quick-set crown and fluid ergonomic contours ensure the timepiece rests effortlessly on slender and medium wrists alike.",
+    "image": "1",
+    "callout": "Crown"
+  },
+  "strap": {
+    "title": "SCULPTED CHEVRON BRACELET",
+    "description": "Signature wave-shaped links flow seamlessly from the bezel contour, wrapping the wrist in warm luminous gold.",
+    "image": "4"
+  },
+  "water_rating": "3ATM"
+}
