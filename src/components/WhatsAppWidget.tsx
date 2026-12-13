@@ -8,7 +8,7 @@ export default function WhatsAppWidget() {
   const [open, setOpen] = useState(false);
 
   const whatsappUrl = `https://api.whatsapp.com/send?phone=${BRAND_INFO.whatsappNumber}&text=${encodeURIComponent(
-    'Need some assistance with MS Watches.'
+    `Hello ${BRAND_INFO.name}, I need some assistance with a watch.`
   )}`;
 
   return (

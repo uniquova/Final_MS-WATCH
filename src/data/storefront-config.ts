@@ -38,8 +38,8 @@ export const PRIMARY_NAV: NavItem[] = [
 export const SERIES_NAV: NavItem[] = [];
 
 export const UTILITY_NAV: NavItem[] = [
-  { label: 'About Us', href: '/pages/our-story' },
-  { label: 'Warranty Registration', href: '/pages/warranty-registration' },
+  { label: 'Store & Map', href: '/store-locator' },
+  { label: 'Warranty', href: '/pages/warranty-registration' },
   { label: 'Track Order', href: '/pages/order-tracking' },
 ];
 

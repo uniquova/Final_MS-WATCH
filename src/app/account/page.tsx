@@ -6,8 +6,8 @@ import { getShopifyConfig, isShopifyConfigured } from '@/lib/shopify/config';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Account | MS Watches Official Store',
-  description: 'Manage your MS Watches orders, warranty registrations, and shopping cart.',
+  title: 'Account | Watches By MS (MahaShakti Watch Company)',
+  description: 'Manage your Watches By MS orders, warranty registrations, and shopping cart.',
 };
 
 export default function AccountPage() {
@@ -16,12 +16,12 @@ export default function AccountPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-      <div className="rounded-2xl border border-[#e6dccb] bg-white p-8 text-center shadow-sm">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#f5efe6] text-[#232325]">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 text-center shadow-sm">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--accent-gold)]">
           <User className="h-7 w-7" />
         </div>
-        <h1 className="mt-4 text-2xl font-bold text-[#232325] sm:text-3xl">
-          MS Watches Customer Portal
+        <h1 className="mt-4 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+          Watches By MS Customer Portal
         </h1>
         <p className="mt-2 text-sm text-neutral-600">
           {liveShopify

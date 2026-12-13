@@ -7,7 +7,9 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import QuickBuyModal from '@/components/QuickBuyModal';
 import SearchDrawer from '@/components/SearchDrawer';
+import { ThemeProvider } from '@/components/ThemeContext';
 import WhatsAppWidget from '@/components/WhatsAppWidget';
+import { WishlistProvider } from '@/components/WishlistContext';
 import { BRAND_INFO } from '@/data/storefront-config';
 import { getServerCart } from '@/lib/server-cart';
 import type { CartState } from '@/lib/shopify/types';
@@ -53,19 +55,30 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   }
 
   return (
-    <html lang="en" dir="ltr">
-      <body className="flex min-h-screen flex-col bg-white text-[#232325]">
-        <CartProvider initialCart={initialCart}>
-          <Header />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <CartDrawer />
-          <SearchDrawer />
-          <QuickBuyModal />
-          <WhatsAppWidget />
-        </CartProvider>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('watches-by-ms-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+          }}
+        />
+      </head>
+      <body className="flex min-h-screen flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
+        <ThemeProvider>
+          <WishlistProvider>
+            <CartProvider initialCart={initialCart}>
+              <Header />
+              <main id="main" className="flex-1">
+                {children}
+              </main>
+              <Footer />
+              <CartDrawer />
+              <SearchDrawer />
+              <QuickBuyModal />
+              <WhatsAppWidget />
+            </CartProvider>
+          </WishlistProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

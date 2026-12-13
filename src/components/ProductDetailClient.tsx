@@ -148,11 +148,18 @@ export default function ProductDetailClient({
       const data = await res.json();
       if (!res.ok || data.error) throw new Error();
       const d = new Date();
-      d.setDate(d.getDate() + (data.days || 5));
-      const eta = d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+      d.setDate(d.getDate() + (data.days ?? 5));
+      const eta = data.same_day_pickup
+        ? 'Today (Same-day Ajmer Store Pickup / Delivery)'
+        : `by ${d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}`;
+      const loc = [data.city, data.state].filter(Boolean).join(', ');
+      const kmText =
+        typeof data.distance_km === 'number' ? ` · ${data.distance_km} km from Ajmer store` : '';
       setPinMsg({
         ok: true,
-        text: `✓ Delivery by ${eta} · ${data.cod ? 'COD available' : 'Prepaid only'}`,
+        text: `✓ Delivery ${eta}${loc ? ` (${loc})` : ''}${kmText} · ${
+          data.cod ? 'COD available' : 'Prepaid only'
+        }`,
       });
     } catch {
       setPinMsg({ ok: false, text: 'Unable to verify pincode right now.' });
